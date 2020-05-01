@@ -1,0 +1,45 @@
+# AnonymousAction
+
+An `Action` with an identifier. Created from `ActionTemplate`s.
+
+``` swift
+public struct AnonymousAction<Payload>: IdentifiableAction
+```
+
+## Inheritance
+
+`Encodable`, `IdentifiableAction`
+
+## Properties
+
+### `id`
+
+``` swift
+let id: String
+```
+
+### `payload`
+
+``` swift
+var payload: Payload
+```
+
+## Methods
+
+### `wasCreated(from:)`
+
+Check if the `AnonymousAction` was created from a given `ActionTemplate`.
+
+``` swift
+public func wasCreated(from actionTemplate: ActionTemplate<Payload>) -> Bool
+```
+
+#### Parameters
+
+  - actionTemplate: The `ActionTemplate` to check
+
+### `encode(to:)`
+
+``` swift
+public func encode(to encoder: Encoder) throws
+```
