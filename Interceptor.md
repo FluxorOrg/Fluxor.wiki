@@ -15,3 +15,9 @@ The function called when an `Action` is dispatched on a `Store`.
 ``` swift
 func actionDispatched(action: Action, oldState: State, newState: State)
 ```
+
+### Parameters
+
+  - action: The `Action` dispatched
+  - oldState: The `State` before the `Action` was dispatched
+  - newState: The `State` after the `Action` was dispatched

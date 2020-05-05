@@ -1,10 +1,10 @@
 # TestInterceptor
 
+A `Interceptor` to use in unit tests, to assert specific `Action`s are dispatched.
+
 ``` swift
 public class TestInterceptor<State>: Interceptor
 ```
-
-A `Interceptor` to use in unit tests, to assert specific `Action`s are dispatched.
 
 ## Inheritance
 
@@ -22,8 +22,10 @@ public init()
 
 ### `dispatchedActionsAndStates`
 
+A list of `Actions` and `State`s intercepted.
+
 ``` swift
-var dispatchedActionsAndStates: [Storage]
+var dispatchedActionsAndStates: [(action: Action, oldState: State, newState: State)]
 ```
 
 ## Methods

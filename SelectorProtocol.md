@@ -1,6 +1,6 @@
 # SelectorProtocol
 
-A pure function which takes a `State` and returns a `Value` based on it.
+Something which selects a `Value` from the specified `State`.
 
 ``` swift
 public protocol SelectorProtocol
@@ -10,7 +10,7 @@ public protocol SelectorProtocol
 
 ## map(\_:)
 
-The function called when selecting from a `Store`.
+A pure function which takes a `State` and returns a `Value` from it.
 
 ``` swift
 func map(_ state: State) -> Value

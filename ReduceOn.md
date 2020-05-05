@@ -42,6 +42,8 @@ public init<Payload>(_ actionTemplates: ActionTemplate<Payload>, reduce: @escapi
 
 ### `reduce`
 
+A pure function which takes the a `State` and an `Action` and returns a new `State`.
+
 ``` swift
 let reduce: (inout State, Action) -> Void
 ```

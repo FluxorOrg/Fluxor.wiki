@@ -1,8 +1,12 @@
 # Selector
 
+A type which takes a `State` and returns a `Value` from it.
+
 ``` swift
 public class Selector<State, Value>: SelectorProtocol
 ```
+
+`Selector`s can be based on other `Selector`s making it possible to select a combined `Value`.
 
 ## Inheritance
 

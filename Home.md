@@ -2,7 +2,6 @@
 
   - [ActionTemplate](ActionTemplate)
   - [AnonymousAction](AnonymousAction)
-  - [AnyCodable](AnyCodable)
   - [Effect](Effect)
   - [MockStore](MockStore)
   - [PrintInterceptor](PrintInterceptor)
@@ -11,7 +10,6 @@
   - [Selector](Selector)
   - [Store](Store)
   - [TestInterceptor](TestInterceptor)
-  - [TestInterceptor.Storage](TestInterceptor_Storage)
 
 # Protocols
 

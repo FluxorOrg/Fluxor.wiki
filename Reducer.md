@@ -11,11 +11,12 @@ A type which takes a `State` and `Action` returns a new `State`.
 ### `init(reduce:)`
 
 Creates a `Reducer` from a `reduce` function.
-The `reduce` function is a pure function which takes the current `State` and an `Action` and returns a new `State`.
 
 ``` swift
 public init(reduce: @escaping (_ state: inout State, _ action: Action) -> Void)
 ```
+
+The `reduce` function is a pure function which takes the a `State` and an `Action` and returns a new `State`.
 
 #### Parameters
 
@@ -38,6 +39,8 @@ public init(_ reduceOns: ReduceOn<State>)
 ## Properties
 
 ### `reduce`
+
+A pure function which takes the a `State` and an `Action` and returns a new `State`.
 
 ``` swift
 let reduce: (inout State, Action) -> Void
