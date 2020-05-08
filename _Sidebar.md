@@ -4,6 +4,7 @@
   - [ActionTemplate](/ActionTemplate)
   - [AnonymousAction](/AnonymousAction)
   - [Effect](/Effect)
+  - [Effect.RunError](/Effect_RunError)
   - [MockStore](/MockStore)
   - [PrintInterceptor](/PrintInterceptor)
   - [ReduceOn](/ReduceOn)
