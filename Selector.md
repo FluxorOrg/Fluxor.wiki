@@ -113,6 +113,24 @@ public init<S1, S2, S3, S4, S5>(_ selector1: S1, _ selector2: S2, _ selector3: S
   - selector5: The fifth `Selector`
   - projector: The closure to pass the values from the `Selectors` to
 
+## Properties
+
+### `map`
+
+The closue used for the mapping.
+
+``` swift
+let map: (State) -> Value
+```
+
+### `result`
+
+The latest value for a state hash.
+
+``` swift
+var result: (stateHash: UUID?, value: Value)?
+```
+
 ## Methods
 
 ### `map(_:)`
@@ -120,3 +138,43 @@ public init<S1, S2, S3, S4, S5>(_ selector1: S1, _ selector2: S2, _ selector3: S
 ``` swift
 public func map(_ state: State) -> Value
 ```
+
+### `setResult(value:forStateHash:)`
+
+Sets the value and the corresponding `stateHash`.
+
+``` swift
+internal func setResult(value: Value, forStateHash stateHash: UUID)
+```
+
+#### Parameters
+
+  - value: The value to save
+  - stateHash: The hash of the state the value was selected from
+
+### `map(_:stateHash:)`
+
+Selects the `Value` from the `State` based on the subclass's `map` function and saves the result.
+
+``` swift
+internal func map(_ state: State, stateHash: UUID) -> Value
+```
+
+#### Parameters
+
+  - state: The `State` to select from
+  - stateHash: The hash of the state to select from
+
+### `mockResult(value:)`
+
+**Test support:** Mock the result of the `Selector`. Should only be used by `MockStore` in `FluxorTestSupport`.
+
+``` swift
+public func mockResult(value: Value)
+```
+
+If the selector is mocked the `stateHash` will be nil and `map` will always return the `value`.
+
+#### Parameters
+
+  - value: The value to use as result

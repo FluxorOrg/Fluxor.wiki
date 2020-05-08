@@ -11,6 +11,34 @@ public class MockStore<State: Encodable>: Store<State>
 
 `Store<State>`
 
+## Initializers
+
+### `init(initialState:reducers:effects:)`
+
+``` swift
+public override init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effects] = [])
+```
+
+## Properties
+
+### `stateChanges`
+
+``` swift
+var stateChanges: [(action: Action, oldState: State, newState: State)]
+```
+
+### `setState`
+
+``` swift
+let setState
+```
+
+### `testInterceptor`
+
+``` swift
+let testInterceptor
+```
+
 ## Methods
 
 ### `setState(newState:)`

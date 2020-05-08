@@ -20,12 +20,12 @@ public init()
 
 ## Properties
 
-### `dispatchedActionsAndStates`
+### `stateChanges`
 
 A list of `Actions` and `State`s intercepted.
 
 ``` swift
-var dispatchedActionsAndStates: [(action: Action, oldState: State, newState: State)]
+var stateChanges: [(action: Action, oldState: State, newState: State)]
 ```
 
 ## Methods

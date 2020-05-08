@@ -8,6 +8,12 @@ A type which intercepts all `Action`s and the  `State` changes happening in a `S
 
 ## Requirements
 
+## State
+
+``` swift
+associatedtype State
+```
+
 ## actionDispatched(action:oldState:newState:)
 
 The function called when an `Action` is dispatched on a `Store`.

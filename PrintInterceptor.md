@@ -18,6 +18,20 @@ public class PrintInterceptor<State: Encodable>: Interceptor
 public convenience init()
 ```
 
+### `init(print:)`
+
+``` swift
+internal init(print: @escaping (String) -> Void)
+```
+
+## Properties
+
+### `print`
+
+``` swift
+let print: (String) -> Void
+```
+
 ## Methods
 
 ### `actionDispatched(action:oldState:newState:)`

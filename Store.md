@@ -3,7 +3,7 @@
 The `Store` is a centralized container for a single-source-of-truth `State`.
 
 ``` swift
-public class Store<State: Encodable>: ObservableObject
+open class Store<State: Encodable>: ObservableObject
 ```
 
 A `Store` is configured by registering all the desired `Reducer`s and  `Effects`s.
@@ -40,6 +40,44 @@ public init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effe
   - initialState: The initial state for the store
   - reducers: The `Reducer`s to register
   - effects: The `Effect`s to register
+
+## Properties
+
+### `state`
+
+``` swift
+var state: State
+```
+
+### `stateHash`
+
+``` swift
+var stateHash
+```
+
+### `action`
+
+``` swift
+var action
+```
+
+### `reducers`
+
+``` swift
+var reducers
+```
+
+### `effectCancellables`
+
+``` swift
+var effectCancellables
+```
+
+### `interceptors`
+
+``` swift
+var interceptors
+```
 
 ## Methods
 

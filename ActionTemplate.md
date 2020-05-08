@@ -16,6 +16,20 @@ The template can have a `Payload`type which is used when creating an actual `Act
 public init(id: String, payloadType: Payload.Type)
 ```
 
+## Properties
+
+### `id`
+
+``` swift
+let id: String
+```
+
+### `payloadType`
+
+``` swift
+let payloadType: Payload.Type
+```
+
 ## Methods
 
 ### `createAction(payload:)`
