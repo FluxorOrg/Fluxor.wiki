@@ -3,19 +3,15 @@
 A collection of `Effect`s.
 
 ``` swift
-public protocol Effects: AnyObject
+public protocol Effects
 ```
-
-## Inheritance
-
-`AnyObject`
 
 ## Requirements
 
-## effects
+## enabledEffects
 
 The `Effect`s to register on the `Store`.
 
 ``` swift
-var effects: [Effect]
+var enabledEffects: [Effect]
 ```
