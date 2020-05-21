@@ -1,12 +1,8 @@
 # ValueBinding
 
 ``` swift
-public class ValueBinding<Value, UpdateValue>: ObservableObject
+public class ValueBinding<Value, UpdateValue>
 ```
-
-## Inheritance
-
-`ObservableObject`
 
 ## Initializers
 

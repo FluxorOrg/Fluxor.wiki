@@ -3,7 +3,6 @@
 
   - [ActionTemplate](/ActionTemplate)
   - [AnonymousAction](/AnonymousAction)
-  - [AnyCodable](/AnyCodable)
   - [Effect](/Effect)
   - [Effect.RunError](/Effect.RunError)
   - [MockStore](/MockStore)

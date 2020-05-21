@@ -1,7 +1,7 @@
 # ObservableValue
 
 ``` swift
-public class ObservableValue<T>: ObservableObject
+public class ObservableValue<Value>: ObservableObject
 ```
 
 ## Inheritance
@@ -13,7 +13,7 @@ public class ObservableValue<T>: ObservableObject
 ### `init(store:selector:)`
 
 ``` swift
-public init<State: Encodable>(store: Store<State>, selector: Selector<State, T>)
+public init<State: Encodable>(store: Store<State>, selector: Selector<State, Value>)
 ```
 
 ## Properties
@@ -21,7 +21,7 @@ public init<State: Encodable>(store: Store<State>, selector: Selector<State, T>)
 ### `current`
 
 ``` swift
-var current: T
+var current: Value
 ```
 
 ### `cancellable`
