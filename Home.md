@@ -12,6 +12,7 @@
   - [MockStore](/MockStore):
     A `Mockstore` is intended to be used in unit tests where you want to set a new `State` directly
     or override the value coming out of `Selector`s.
+  - [ObservableValue](/ObservableValue)
   - [Reducer](/Reducer)
   - [ReduceOn](/ReduceOn):
     A part of a `Reducer` which only gets triggered on certain `Action`s or `ActionTemplate`s.
@@ -21,6 +22,7 @@
     The `Store` is a centralized container for a single-source-of-truth `State`.
   - [TestInterceptor](/TestInterceptor):
     A `Interceptor` to use in unit tests, to assert specific `Action`s are dispatched.
+  - [ValueBinding](/ValueBinding)
 
 # Protocols
 
