@@ -4,14 +4,16 @@
   - [ActionTemplate](/ActionTemplate)
   - [AnonymousAction](/AnonymousAction)
   - [Effect](/Effect)
-  - [Effect.RunError](/Effect_RunError)
+  - [Effect.RunError](/Effect.RunError)
   - [MockStore](/MockStore)
+  - [ObservableValue](/ObservableValue)
   - [PrintInterceptor](/PrintInterceptor)
   - [ReduceOn](/ReduceOn)
   - [Reducer](/Reducer)
   - [Selector](/Selector)
   - [Store](/Store)
   - [TestInterceptor](/TestInterceptor)
+  - [ValueBinding](/ValueBinding)
 
 </details>
 

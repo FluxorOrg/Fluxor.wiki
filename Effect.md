@@ -48,8 +48,8 @@ The `expectedCount` defines how many `Action`s the `Publisher` should publish be
 
 #### Parameters
 
-  - action: The `Action` to send to the `Effect`
-  - expectedCount: The count of `Action`s to wait for
+  - action: - action: The `Action` to send to the `Effect`
+  - expectedCount: - expectedCount: The count of `Action`s to wait for
 
 ### `run(with:)`
 
@@ -61,4 +61,4 @@ func run(with action: Action)
 
 #### Parameters
 
-  - action: The `Action` to send to the `Effect`
+  - action: - action: The `Action` to send to the `Effect`

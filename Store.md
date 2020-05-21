@@ -3,7 +3,7 @@
 The `Store` is a centralized container for a single-source-of-truth `State`.
 
 ``` swift
-open class Store<State: Encodable>: ObservableObject
+open class Store<State: Encodable>
 ```
 
 A `Store` is configured by registering all the desired `Reducer`s and  `Effects`s.
@@ -21,10 +21,6 @@ It is possible to intercept all `Action`s and `State` changes by registering an 
 To select a value in the `State` the callers can either use a `Selector` or a key path.
 It is possible to get a `Publisher` for the value or just to select the current value.
 
-## Inheritance
-
-`ObservableObject`
-
 ## Initializers
 
 ### `init(initialState:reducers:effects:)`
@@ -37,16 +33,16 @@ public init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effe
 
 #### Parameters
 
-  - initialState: The initial state for the store
-  - reducers: The `Reducer`s to register
-  - effects: The `Effect`s to register
+  - initialState: - initialState: The initial state for the store
+  - reducers: - reducers: The `Reducer`s to register
+  - effects: - effects: The `Effect`s to register
 
 ## Properties
 
 ### `state`
 
 ``` swift
-var state: State
+var state: CurrentValueSubject<State, Never>
 ```
 
 ### `stateHash`
@@ -55,10 +51,16 @@ var state: State
 var stateHash
 ```
 
-### `action`
+### `stateHashSink`
 
 ``` swift
-var action
+var stateHashSink: AnyCancellable!
+```
+
+### `actions`
+
+``` swift
+let actions
 ```
 
 ### `reducers`
@@ -81,6 +83,12 @@ var interceptors
 
 ## Methods
 
+### `observe(_:)`
+
+``` swift
+func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value>
+```
+
 ### `dispatch(action:)`
 
 Dispatches an action and creates a new `State` by running the current `State` and the `Action`
@@ -95,7 +103,7 @@ Lastly the `Action` is dispatched to all registered `Effect`s.
 
 #### Parameters
 
-  - action: The action to dispatch
+  - action: - action: The action to dispatch
 
 ### `register(reducer:)`
 
@@ -107,7 +115,7 @@ public func register(reducer: Reducer<State>)
 
 #### Parameters
 
-  - reducer: The reducer to register
+  - reducer: - reducer: The reducer to register
 
 ### `register(effects:)`
 
@@ -119,7 +127,7 @@ public func register(effects: Effects)
 
 #### Parameters
 
-  - effects: The effects type to register
+  - effects: - effects: The effects type to register
 
 ### `register(interceptor:)`
 
@@ -133,7 +141,7 @@ The associated type `State` on the interceptor must match the generic `State` on
 
 #### Parameters
 
-  - interceptor: The interceptor to register
+  - interceptor: - interceptor: The interceptor to register
 
 ### `select(_:)`
 
@@ -145,7 +153,7 @@ public func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Va
 
 #### Parameters
 
-  - selector: The `Selector` to use when getting the value in the `State`
+  - selector: - selector: The `Selector` to use when getting the value in the `State`
 
 ### `select(_:)`
 
@@ -157,7 +165,7 @@ public func select<Value>(_ keyPath: KeyPath<State, Value>) -> AnyPublisher<Valu
 
 #### Parameters
 
-  - keyPath: The key path to use when getting the value in the `State`
+  - keyPath: - keyPath: The key path to use when getting the value in the `State`
 
 ### `selectCurrent(_:)`
 
@@ -169,7 +177,7 @@ public func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
 
 #### Parameters
 
-  - selector: The `Selector` to use when getting the value in the `State`
+  - selector: - selector: The `Selector` to use when getting the value in the `State`
 
 ### `selectCurrent(_:)`
 
@@ -181,4 +189,22 @@ public func selectCurrent<Value>(_ keyPath: KeyPath<State, Value>) -> Value
 
 #### Parameters
 
-  - keyPath: The key path to use when getting the value in the `State`
+  - keyPath: - keyPath: The key path to use when getting the value in the `State`
+
+### `binding(get:set:)`
+
+``` swift
+func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, set actionTemplate: ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
+```
+
+### `binding(get:enable:disable:)`
+
+``` swift
+func binding(get selector: Fluxor.Selector<State, Bool>, enable enableActionTemplate: ActionTemplate<Void>, disable disableActionTemplate: ActionTemplate<Void>) -> ValueBinding<Bool, Void>
+```
+
+### `binding(get:set:)`
+
+``` swift
+func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, set actionTemplate: @escaping (Value) -> ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
+```

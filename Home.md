@@ -1,20 +1,35 @@
 # Types
 
-  - [ActionTemplate](ActionTemplate)
-  - [AnonymousAction](AnonymousAction)
-  - [Effect](Effect)
-  - [Effect.RunError](Effect_RunError)
-  - [MockStore](MockStore)
-  - [PrintInterceptor](PrintInterceptor)
-  - [ReduceOn](ReduceOn)
-  - [Reducer](Reducer)
-  - [Selector](Selector)
-  - [Store](Store)
-  - [TestInterceptor](TestInterceptor)
+  - [ActionTemplate](/ActionTemplate):
+    A template for creating `Action`s.
+  - [AnonymousAction](/AnonymousAction):
+    An `Action` with an identifier. Created from `ActionTemplate`s.
+  - [Effect.RunError](/Effect_RunError)
+  - [Effect](/Effect):
+    A side effect that happens as a response to a dispatched `Action`.
+  - [PrintInterceptor](/PrintInterceptor):
+    A `Interceptor` to use when debugging. Every `Action`s and `State` change are printed ot the console.
+  - [MockStore](/MockStore):
+    A `Mockstore` is intended to be used in unit tests where you want to set a new `State` directly
+    or override the value coming out of `Selector`s.
+  - [ObservableValue](/ObservableValue)
+  - [Reducer](/Reducer)
+  - [ReduceOn](/ReduceOn):
+    A part of a `Reducer` which only gets triggered on certain `Action`s or `ActionTemplate`s.
+  - [Selector](/Selector):
+    A type which takes a `State` and returns a `Value` from it.
+  - [Store](/Store):
+    The `Store` is a centralized container for a single-source-of-truth `State`.
+  - [TestInterceptor](/TestInterceptor):
+    A `Interceptor` to use in unit tests, to assert specific `Action`s are dispatched.
+  - [ValueBinding](/ValueBinding)
 
 # Protocols
 
-  - [Action](Action)
-  - [Effects](Effects)
-  - [Interceptor](Interceptor)
-  - [SelectorProtocol](SelectorProtocol)
+  - [Action](/Action):
+    An event happening in an application.
+  - [Effects](/Effects):
+    A collection of `Effect`s.
+  - [Interceptor](/Interceptor)
+  - [SelectorProtocol](/SelectorProtocol):
+    Something which selects a `Value` from the specified `State`.

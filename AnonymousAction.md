@@ -8,7 +8,7 @@ public struct AnonymousAction<Payload>: IdentifiableAction
 
 ## Inheritance
 
-`Encodable`, [`IdentifiableAction`](IdentifiableAction)
+`Encodable`, [`IdentifiableAction`](/IdentifiableAction)
 
 ## Properties
 
@@ -42,7 +42,7 @@ public func wasCreated(from actionTemplate: ActionTemplate<Payload>) -> Bool
 
 #### Parameters
 
-  - actionTemplate: The `ActionTemplate` to check
+  - actionTemplate: - actionTemplate: The `ActionTemplate` to check
 
 ### `encode(to:)`
 

@@ -20,9 +20,9 @@ The `reduce` function is a pure function which takes the a `State` and an `Actio
 
 #### Parameters
 
-  - reduce: The `reduce` function to create a `Reducer` from
-  - state: The `State` to mutate
-  - action: The `Action` dispatched
+  - reduce: - reduce: The `reduce` function to create a `Reducer` from
+  - state: - state: The `State` to mutate
+  - action: - action: The `Action` dispatched
 
 ### `init(_:)`
 
@@ -34,7 +34,7 @@ public init(_ reduceOns: ReduceOn<State>)
 
 #### Parameters
 
-  - reduceOns: The `ReduceOn`s which the created `Reducer` should contain
+  - reduceOns: - reduceOns: The `ReduceOn`s which the created `Reducer` should contain
 
 ## Properties
 

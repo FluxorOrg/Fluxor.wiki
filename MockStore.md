@@ -51,7 +51,7 @@ public func setState(newState: State)
 
 #### Parameters
 
-  - newState: The new `State` to set on the `Store`
+  - newState: - newState: The new `State` to set on the `Store`
 
 ### `overrideSelector(_:value:)`
 
@@ -65,5 +65,5 @@ When a `Selector` is overriden it will always give the same value.
 
 #### Parameters
 
-  - selector: The `Selector` to override
-  - value: The value the `Selector` should give
+  - selector: - selector: The `Selector` to override
+  - value: - value: The value the `Selector` should give

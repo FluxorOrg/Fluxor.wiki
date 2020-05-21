@@ -8,7 +8,7 @@ public class TestInterceptor<State>: Interceptor
 
 ## Inheritance
 
-[`Interceptor`](Interceptor)
+[`Interceptor`](/Interceptor)
 
 ## Initializers
 

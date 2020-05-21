@@ -42,7 +42,7 @@ public func createAction(payload: Payload) -> AnonymousAction<Payload>
 
 #### Parameters
 
-  - payload: The payload to create the `AnonymousAction` with
+  - payload: - payload: The payload to create the `AnonymousAction` with
 
 ### `callAsFunction(payload:)`
 
@@ -54,4 +54,4 @@ public func callAsFunction(payload: Payload) -> AnonymousAction<Payload>
 
 #### Parameters
 
-  - payload: The payload to create the `AnonymousAction` with
+  - payload: - payload: The payload to create the `AnonymousAction` with

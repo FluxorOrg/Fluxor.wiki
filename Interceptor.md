@@ -24,6 +24,6 @@ func actionDispatched(action: Action, oldState: State, newState: State)
 
 ### Parameters
 
-  - action: The `Action` dispatched
-  - oldState: The `State` before the `Action` was dispatched
-  - newState: The `State` after the `Action` was dispatched
+  - action: - action: The `Action` dispatched
+  - oldState: - oldState: The `State` before the `Action` was dispatched
+  - newState: - newState: The `State` after the `Action` was dispatched

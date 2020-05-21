@@ -18,10 +18,10 @@ public init<A: Action>(_ actionType: A.Type, reduce: @escaping (_ state: inout S
 
 #### Parameters
 
-  - actionType: The type of `Action` to filter on
-  - reduce: A pure function which takes a `State` and an `Action` and returns a new `State`.
-  - state: The `State` to mutate
-  - action: The `Action` dispatched
+  - actionType: - actionType: The type of `Action` to filter on
+  - reduce: - reduce: A pure function which takes a `State` and an `Action` and returns a new `State`.
+  - state: - state: The `State` to mutate
+  - action: - action: The `Action` dispatched
 
 ### `init(_:reduce:)`
 
@@ -33,10 +33,10 @@ public init<Payload>(_ actionTemplates: ActionTemplate<Payload>, reduce: @escapi
 
 #### Parameters
 
-  - actionTemplates: The `ActionTemplate`s to filter on
-  - reduce: A pure function which takes a `State` and an `Action` and returns a new `State`.
-  - state: The `State` to mutate
-  - action: The `Action` dispatched
+  - actionTemplates: - actionTemplates: The `ActionTemplate`s to filter on
+  - reduce: - reduce: A pure function which takes a `State` and an `Action` and returns a new `State`.
+  - state: - state: The `State` to mutate
+  - action: - action: The `Action` dispatched
 
 ## Properties
 

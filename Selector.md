@@ -10,7 +10,7 @@ public class Selector<State, Value>: SelectorProtocol
 
 ## Inheritance
 
-[`SelectorProtocol`](SelectorProtocol)
+[`SelectorProtocol`](/SelectorProtocol)
 
 ## Initializers
 
@@ -24,7 +24,7 @@ public init(keyPath: KeyPath<State, Value>)
 
 #### Parameters
 
-  - keyPath: The `keyPath` to create the `Selector` from
+  - keyPath: - keyPath: The `keyPath` to create the `Selector` from
 
 ### `init(projector:)`
 
@@ -36,7 +36,7 @@ public init(projector: @escaping (State) -> Value)
 
 #### Parameters
 
-  - projector: The `projector` to create the `Selector` from
+  - projector: - projector: The `projector` to create the `Selector` from
 
 ### `init(_:_:)`
 
@@ -48,8 +48,8 @@ public init<S1>(_ selector1: S1, _ projector: @escaping (S1.Value) -> Value) whe
 
 #### Parameters
 
-  - selector1: The first `Selector`
-  - projector: The closure to pass the value from the `Selector` to
+  - selector1: - selector1: The first `Selector`
+  - projector: - projector: The closure to pass the value from the `Selector` to
 
 ### `init(_:_:_:)`
 
@@ -61,9 +61,9 @@ public init<S1, S2>(_ selector1: S1, _ selector2: S2, _ projector: @escaping (S1
 
 #### Parameters
 
-  - selector1: The first `Selector`
-  - selector2: The second `Selector`
-  - projector: The closure to pass the values from the `Selector`s to
+  - selector1: - selector1: The first `Selector`
+  - selector2: - selector2: The second `Selector`
+  - projector: - projector: The closure to pass the values from the `Selector`s to
 
 ### `init(_:_:_:_:)`
 
@@ -75,10 +75,10 @@ public init<S1, S2, S3>(_ selector1: S1, _ selector2: S2, _ selector3: S3, _ pro
 
 #### Parameters
 
-  - selector1: The first `Selector`
-  - selector2: The second `Selector`
-  - selector3: The third `Selector`
-  - projector: The closure to pass the values from the `Selectors` to
+  - selector1: - selector1: The first `Selector`
+  - selector2: - selector2: The second `Selector`
+  - selector3: - selector3: The third `Selector`
+  - projector: - projector: The closure to pass the values from the `Selectors` to
 
 ### `init(_:_:_:_:_:)`
 
@@ -90,11 +90,11 @@ public init<S1, S2, S3, S4>(_ selector1: S1, _ selector2: S2, _ selector3: S3, _
 
 #### Parameters
 
-  - selector1: The first `Selector`
-  - selector2: The second `Selector`
-  - selector3: The third `Selector`
-  - selector4: The fourth `Selector`
-  - projector: The closure to pass the values from the `Selectors` to
+  - selector1: - selector1: The first `Selector`
+  - selector2: - selector2: The second `Selector`
+  - selector3: - selector3: The third `Selector`
+  - selector4: - selector4: The fourth `Selector`
+  - projector: - projector: The closure to pass the values from the `Selectors` to
 
 ### `init(_:_:_:_:_:_:)`
 
@@ -106,12 +106,12 @@ public init<S1, S2, S3, S4, S5>(_ selector1: S1, _ selector2: S2, _ selector3: S
 
 #### Parameters
 
-  - selector1: The first `Selector`
-  - selector2: The second `Selector`
-  - selector3: The third `Selector`
-  - selector4: The fourth `Selector`
-  - selector5: The fifth `Selector`
-  - projector: The closure to pass the values from the `Selectors` to
+  - selector1: - selector1: The first `Selector`
+  - selector2: - selector2: The second `Selector`
+  - selector3: - selector3: The third `Selector`
+  - selector4: - selector4: The fourth `Selector`
+  - selector5: - selector5: The fifth `Selector`
+  - projector: - projector: The closure to pass the values from the `Selectors` to
 
 ## Properties
 
@@ -149,8 +149,8 @@ internal func setResult(value: Value, forStateHash stateHash: UUID)
 
 #### Parameters
 
-  - value: The value to save
-  - stateHash: The hash of the state the value was selected from
+  - value: - value: The value to save
+  - stateHash: - stateHash: The hash of the state the value was selected from
 
 ### `map(_:stateHash:)`
 
@@ -162,8 +162,8 @@ internal func map(_ state: State, stateHash: UUID) -> Value
 
 #### Parameters
 
-  - state: The `State` to select from
-  - stateHash: The hash of the state to select from
+  - state: - state: The `State` to select from
+  - stateHash: - stateHash: The hash of the state to select from
 
 ### `mockResult(value:)`
 
@@ -177,4 +177,4 @@ If the selector is mocked the `stateHash` will be nil and `map` will always retu
 
 #### Parameters
 
-  - value: The value to use as result
+  - value: - value: The value to use as result

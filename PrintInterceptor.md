@@ -8,7 +8,7 @@ public class PrintInterceptor<State: Encodable>: Interceptor
 
 ## Inheritance
 
-[`Interceptor`](Interceptor)
+[`Interceptor`](/Interceptor)
 
 ## Initializers
 
