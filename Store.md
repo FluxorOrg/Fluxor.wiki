@@ -83,12 +83,6 @@ var interceptors
 
 ## Methods
 
-### `observe(_:)`
-
-``` swift
-func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value>
-```
-
 ### `dispatch(action:)`
 
 Dispatches an action and creates a new `State` by running the current `State` and the `Action`
@@ -190,21 +184,3 @@ public func selectCurrent<Value>(_ keyPath: KeyPath<State, Value>) -> Value
 #### Parameters
 
   - keyPath: - keyPath: The key path to use when getting the value in the `State`
-
-### `binding(get:set:)`
-
-``` swift
-func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, set actionTemplate: ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
-```
-
-### `binding(get:enable:disable:)`
-
-``` swift
-func binding(get selector: Fluxor.Selector<State, Bool>, enable enableActionTemplate: ActionTemplate<Void>, disable disableActionTemplate: ActionTemplate<Void>) -> ValueBinding<Bool, Void>
-```
-
-### `binding(get:set:)`
-
-``` swift
-func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, set actionTemplate: @escaping (Value) -> ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
-```
