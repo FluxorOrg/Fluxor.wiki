@@ -83,12 +83,6 @@ var interceptors
 
 ## Methods
 
-### `observe(_:)`
-
-``` swift
-func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value>
-```
-
 ### `dispatch(action:)`
 
 Dispatches an action and creates a new `State` by running the current `State` and the `Action`
@@ -190,6 +184,12 @@ public func selectCurrent<Value>(_ keyPath: KeyPath<State, Value>) -> Value
 #### Parameters
 
   - keyPath: - keyPath: The key path to use when getting the value in the `State`
+
+### `observe(_:)`
+
+``` swift
+func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value>
+```
 
 ### `binding(get:set:)`
 
