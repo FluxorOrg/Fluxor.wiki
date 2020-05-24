@@ -6,7 +6,7 @@ A side effect that happens as a response to a dispatched `Action`.
 public enum Effect
 ```
 
-An `Effect` can:
+An `Effect` can give a new `Action` to dispatch (a `dispatching` effect) or nothing (a `nonDispatching` effect).
 
 ## Enumeration Cases
 
@@ -20,7 +20,7 @@ case dispatchingOne(_ publisher: (AnyPublisher<Action, Never>) -> AnyPublisher<A
 
 ### `dispatchingMultiple`
 
-An `Effect` that publishes multiple `Action`s to dispatch.
+An `Effect` that publishes multiple`Action`s to dispatch.
 
 ``` swift
 case dispatchingMultiple(_ publisher: (AnyPublisher<Action, Never>) -> AnyPublisher<[Action], Never>)

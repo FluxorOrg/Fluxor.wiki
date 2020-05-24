@@ -15,23 +15,13 @@ public class MockStore<State: Encodable>: Store<State>
 
 ### `init(initialState:reducers:effects:)`
 
-Initializes the `MockStore` with an initial `State`.
-
 ``` swift
 public override init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effects] = [])
 ```
 
-#### Parameters
-
-  - initialState: - initialState: The initial `State` for the `Store`
-  - reducers: - reducers: The `Reducer`s to register
-  - effects: - effects: The `Effect`s to register
-
 ## Properties
 
 ### `stateChanges`
-
-All the `Action`s and state changes that has happened.
 
 ``` swift
 var stateChanges: [(action: Action, oldState: State, newState: State)]

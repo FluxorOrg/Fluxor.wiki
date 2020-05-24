@@ -14,8 +14,6 @@ public class TestInterceptor<State>: Interceptor
 
 ### `init()`
 
-Initializes the `TestInterceptor`.
-
 ``` swift
 public init()
 ```

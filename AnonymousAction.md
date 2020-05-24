@@ -14,15 +14,11 @@ public struct AnonymousAction<Payload>: IdentifiableAction
 
 ### `id`
 
-The identifier for the `AnonymousAction`
-
 ``` swift
 let id: String
 ```
 
 ### `payload`
-
-The `Payload` for the `AnonymousAction`
 
 ``` swift
 var payload: Payload

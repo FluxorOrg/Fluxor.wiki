@@ -135,19 +135,9 @@ var result: (stateHash: UUID?, value: Value)?
 
 ### `map(_:)`
 
-A pure function which takes a `State` and returns a `Value` from it.
-
 ``` swift
 public func map(_ state: State) -> Value
 ```
-
-#### Parameters
-
-  - state: - state: The `State` to map
-
-#### Returns
-
-The `Value` mapped with the `projector`
 
 ### `setResult(value:forStateHash:)`
 
@@ -174,10 +164,6 @@ internal func map(_ state: State, stateHash: UUID) -> Value
 
   - state: - state: The `State` to select from
   - stateHash: - stateHash: The hash of the state to select from
-
-#### Returns
-
-The `Value` mapped with the `projector`
 
 ### `mockResult(value:)`
 
