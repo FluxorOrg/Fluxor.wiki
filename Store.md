@@ -25,7 +25,7 @@ It is possible to intercept all `Action`s and `State` changes by registering an 
 
 ### `init(initialState:reducers:effects:)`
 
-Initializes the `Store` with an initial state and an `InitialAction`.
+Initializes the `Store` with an initial `State`.
 
 ``` swift
 public init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effects] = [])
@@ -33,7 +33,7 @@ public init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effe
 
 #### Parameters
 
-  - initialState: - initialState: The initial state for the store
+  - initialState: - initialState: The initial `State` for the `Store`
   - reducers: - reducers: The `Reducer`s to register
   - effects: - effects: The `Effect`s to register
 
@@ -149,6 +149,10 @@ public func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Va
 
   - selector: - selector: The `Selector` to use when getting the value in the `State`
 
+#### Returns
+
+A `Publisher` for the `Value` in the `State`
+
 ### `select(_:)`
 
 Creates a `Publisher` for a `KeyPath` in the `State`.
@@ -160,6 +164,10 @@ public func select<Value>(_ keyPath: KeyPath<State, Value>) -> AnyPublisher<Valu
 #### Parameters
 
   - keyPath: - keyPath: The key path to use when getting the value in the `State`
+
+#### Returns
+
+A `Publisher` for the `Value` in the `State`
 
 ### `selectCurrent(_:)`
 
@@ -173,9 +181,13 @@ public func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
 
   - selector: - selector: The `Selector` to use when getting the value in the `State`
 
+#### Returns
+
+The `Value` in the `State`
+
 ### `selectCurrent(_:)`
 
-Gets the current value in the `State` for a `Key path`.
+Gets the current value in the `State` for a `KeyPath`.
 
 ``` swift
 public func selectCurrent<Value>(_ keyPath: KeyPath<State, Value>) -> Value
@@ -185,26 +197,83 @@ public func selectCurrent<Value>(_ keyPath: KeyPath<State, Value>) -> Value
 
   - keyPath: - keyPath: The key path to use when getting the value in the `State`
 
+#### Returns
+
+The `Value` in the `State`
+
 ### `observe(_:)`
+
+Creates an `ObservableValue` from the given `Selector`.
 
 ``` swift
 func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value>
 ```
 
+#### Parameters
+
+  - selector: - selector: The `Selector`s to use for observing
+
+#### Returns
+
+An `ObservableValue` based on the given `Selector`
+
 ### `binding(get:send:)`
+
+Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
 func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
 ```
 
+When the value is updated an `Action`, created from the `ActionTemplate`, is dispatched on the `Store`.
+
+#### Parameters
+
+  - selector: - selector: The `Selector`s to use for getting the current value
+  - actionTemplate: - actionTemplate: The `ActionTemplate` to use for dispatching an `Action` when the value changes
+
+#### Returns
+
+An `ValueBinding` based on the given `Selector` and `ActionTemplate`
+
 ### `binding(get:enable:disable:)`
+
+Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`s for enabling and disabling the value.
 
 ``` swift
 func binding(get selector: Fluxor.Selector<State, Bool>, enable enableActionTemplate: ActionTemplate<Void>, disable disableActionTemplate: ActionTemplate<Void>) -> ValueBinding<Bool, Void>
 ```
 
+When the value is enabled/disabled, an `Action`, created from one of the `ActionTemplate`s,
+is dispatched on the `Store`.
+
+#### Parameters
+
+  - selector: - selector: The `Selector`s to use for getting the current value
+  - enableActionTemplate: - enableActionTemplate: The `ActionTemplate` to use for dispatching an `Action` when the value should be enabled
+  - disableActionTemplate: - disableActionTemplate: The `ActionTemplate` to use for dispatching an `Action` when the value should be disabled
+
+#### Returns
+
+An `ValueBinding` based on the given `Selector` and `ActionTemplate`s
+
 ### `binding(get:send:)`
 
+Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`.
+
 ``` swift
-func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: @escaping (Value) -> ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
+func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: @escaping (_ value: Value) -> ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
 ```
+
+When the value is updated an `Action`, created from the `ActionTemplate` (returned by the closure),
+is dispatched on the `Store`.
+
+#### Parameters
+
+  - selector: - selector: The `Selector`s to use for getting the current value
+  - actionTemplate: - actionTemplate: A closure used to decide which`ActionTemplate` to use for dispatching an `Action` when the value changes
+  - value: - value: The value used to decide which `ActionTemplate` to use for the update. This can either be the current value or the one used for the update
+
+#### Returns
+
+An `ValueBinding` based on the given `Selector` and `ActionTemplate`

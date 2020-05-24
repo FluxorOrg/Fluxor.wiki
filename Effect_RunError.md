@@ -1,5 +1,7 @@
 # Effect.RunError
 
+`Error`s which can be thrown when running `Effect`s
+
 ``` swift
 enum RunError
 ```
@@ -11,6 +13,8 @@ enum RunError
 ## Enumeration Cases
 
 ### `wrongType`
+
+The `Effect` can't be run this way
 
 ``` swift
 case wrongType

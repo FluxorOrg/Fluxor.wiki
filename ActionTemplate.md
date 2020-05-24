@@ -12,9 +12,16 @@ The template can have a `Payload`type which is used when creating an actual `Act
 
 ### `init(id:payloadType:)`
 
+Initializes an `ActionTemplate` with the given `payloadType`.
+
 ``` swift
 public init(id: String, payloadType: Payload.Type)
 ```
+
+#### Parameters
+
+  - id: - id: The identifier for the `ActionTemplate`
+  - payloadType: - payloadType: The type of the `Payload`
 
 ## Properties
 
