@@ -191,10 +191,10 @@ public func selectCurrent<Value>(_ keyPath: KeyPath<State, Value>) -> Value
 func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value>
 ```
 
-### `binding(get:set:)`
+### `binding(get:send:)`
 
 ``` swift
-func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, set actionTemplate: ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
+func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
 ```
 
 ### `binding(get:enable:disable:)`
@@ -203,8 +203,8 @@ func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, se
 func binding(get selector: Fluxor.Selector<State, Bool>, enable enableActionTemplate: ActionTemplate<Void>, disable disableActionTemplate: ActionTemplate<Void>) -> ValueBinding<Bool, Void>
 ```
 
-### `binding(get:set:)`
+### `binding(get:send:)`
 
 ``` swift
-func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, set actionTemplate: @escaping (Value) -> ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
+func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: @escaping (Value) -> ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
 ```
