@@ -10,6 +10,8 @@ A type which intercepts all `Action`s and the  `State` changes happening in a `S
 
 ## State
 
+The type of `State` the `Interceptor` will get.
+
 ``` swift
 associatedtype State
 ```
