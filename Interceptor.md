@@ -1,10 +1,10 @@
 # Interceptor
 
+A type which intercepts all `Action`s and the  `State` changes happening in a `Store`.
+
 ``` swift
 public protocol Interceptor
 ```
-
-A type which intercepts all `Action`s and the  `State` changes happening in a `Store`.
 
 ## Requirements
 

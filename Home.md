@@ -10,7 +10,8 @@
     A side effect that happens as a response to a dispatched `Action`.
   - [PrintInterceptor](/PrintInterceptor):
     A `Interceptor` to use when debugging. Every `Action`s and `State` change are printed ot the console.
-  - [Reducer](/Reducer)
+  - [Reducer](/Reducer):
+    A type which takes a `State` and `Action` returns a new `State`.
   - [ReduceOn](/ReduceOn):
     A part of a `Reducer` which only gets triggered on certain `Action`s or `ActionTemplate`s.
   - [Selector](/Selector):
@@ -38,6 +39,7 @@
     An event happening in an application.
   - [Effects](/Effects):
     A collection of `Effect`s.
-  - [Interceptor](/Interceptor)
+  - [Interceptor](/Interceptor):
+    A type which intercepts all `Action`s and the  `State` changes happening in a `Store`.
   - [SelectorProtocol](/SelectorProtocol):
     Something which selects a `Value` from the specified `State`.

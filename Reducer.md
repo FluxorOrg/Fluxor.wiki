@@ -1,10 +1,10 @@
 # Reducer
 
+A type which takes a `State` and `Action` returns a new `State`.
+
 ``` swift
 public struct Reducer<State>
 ```
-
-A type which takes a `State` and `Action` returns a new `State`.
 
 ## Initializers
 
