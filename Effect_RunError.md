@@ -3,7 +3,7 @@
 `Error`s which can be thrown when running `Effect`s
 
 ``` swift
-enum RunError
+internal enum RunError
 ```
 
 ## Inheritance
