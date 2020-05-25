@@ -25,8 +25,7 @@
     An `ValueBinding` can be used as a two-way connection between a slice of the `Store` and a `View`.
     The `current` property will always hold the current `Value` in the `State` and when
     one of the `update` functions are called, an `Action` is dispatched on the `Store`.
-  - [Effect.RunError](/Effect_RunError):
-    `Error`s which can be thrown when running `Effect`s
+  - [EffectRunner](/EffectRunner)
   - [MockStore](/MockStore):
     A `Mockstore` is intended to be used in unit tests where you want to set a new `State` directly
     or override the value coming out of `Selector`s.

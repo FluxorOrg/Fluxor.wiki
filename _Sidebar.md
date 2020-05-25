@@ -5,7 +5,7 @@
   - [AnonymousAction](/AnonymousAction)
   - [AnyCodable](/AnyCodable)
   - [Effect](/Effect)
-  - [Effect.RunError](/Effect.RunError)
+  - [EffectRunner](/EffectRunner)
   - [MockStore](/MockStore)
   - [ObservableValue](/ObservableValue)
   - [PrintInterceptor](/PrintInterceptor)
