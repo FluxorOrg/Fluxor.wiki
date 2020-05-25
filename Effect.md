@@ -38,7 +38,7 @@ case nonDispatching(_ cancellable: (AnyPublisher<Action, Never>) -> AnyCancellab
 
 ### `run(with:expectedCount:)`
 
-Run the `Effect` with the specified `Action` and return the published `Action`s.
+**TestSupport:** Run the `Effect` with the specified `Action` and return the published `Action`s.
 
 ``` swift
 func run(with action: Action, expectedCount: Int = 1) throws -> [Action]
@@ -53,7 +53,7 @@ The `expectedCount` defines how many `Action`s the `Publisher` should publish be
 
 ### `run(with:)`
 
-Run the `Effect` with the specified `Action`.
+**TestSupport:** Run the `Effect` with the specified `Action`.
 
 ``` swift
 func run(with action: Action)
