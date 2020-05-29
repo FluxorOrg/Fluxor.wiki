@@ -23,6 +23,7 @@
 
   - [Action](/Action)
   - [Effects](/Effects)
+  - [IdentifiableAction](/IdentifiableAction)
   - [Interceptor](/Interceptor)
   - [SelectorProtocol](/SelectorProtocol)
 

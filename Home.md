@@ -5,7 +5,7 @@
   - [ActionTemplate](/ActionTemplate):
     A template for creating `Action`s.
   - [AnonymousAction](/AnonymousAction):
-    An `Action` with an identifier. Created from `ActionTemplate`s.
+    An `Action` created from an `ActionTemplate`.
   - [Effect](/Effect):
     A side effect that happens as a response to a dispatched `Action`.
   - [PrintInterceptor](/PrintInterceptor):
@@ -36,6 +36,8 @@
 
   - [Action](/Action):
     An event happening in an application.
+  - [IdentifiableAction](/IdentifiableAction):
+    An `Action` with an identifier.
   - [Effects](/Effects):
     A collection of `Effect`s.
   - [Interceptor](/Interceptor):

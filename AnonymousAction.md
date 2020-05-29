@@ -1,6 +1,6 @@
 # AnonymousAction
 
-An `Action` with an identifier. Created from `ActionTemplate`s.
+An `Action` created from an `ActionTemplate`.
 
 ``` swift
 public struct AnonymousAction<Payload>: IdentifiableAction
