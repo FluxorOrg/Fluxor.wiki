@@ -3,7 +3,7 @@
 The `Store` is a centralized container for a single-source-of-truth `State`.
 
 ``` swift
-open class Store<State: Encodable>
+open class Store<State: Encodable>: ObservableObject
 ```
 
 A `Store` is configured by registering all the desired `Reducer`s and  `Effects`s.
@@ -20,6 +20,10 @@ It is possible to get a `Publisher` for the value or just to select the current 
 ## Interceptors
 
 It is possible to intercept all `Action`s and `State` changes by registering an `Interceptor`.
+
+## Inheritance
+
+`ObservableObject`
 
 ## Initializers
 
@@ -42,7 +46,7 @@ public init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effe
 ### `state`
 
 ``` swift
-var state: CurrentValueSubject<State, Never>
+var state: State
 ```
 
 ### `stateHash`
@@ -153,22 +157,6 @@ public func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Va
 
 A `Publisher` for the `Value` in the `State`
 
-### `select(_:)`
-
-Creates a `Publisher` for a `KeyPath` in the `State`.
-
-``` swift
-public func select<Value>(_ keyPath: KeyPath<State, Value>) -> AnyPublisher<Value, Never>
-```
-
-#### Parameters
-
-  - keyPath: - keyPath: The key path to use when getting the value in the `State`
-
-#### Returns
-
-A `Publisher` for the `Value` in the `State`
-
 ### `selectCurrent(_:)`
 
 Gets the current value in the `State` for a `Selector`.
@@ -180,22 +168,6 @@ public func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
 #### Parameters
 
   - selector: - selector: The `Selector` to use when getting the value in the `State`
-
-#### Returns
-
-The `Value` in the `State`
-
-### `selectCurrent(_:)`
-
-Gets the current value in the `State` for a `KeyPath`.
-
-``` swift
-public func selectCurrent<Value>(_ keyPath: KeyPath<State, Value>) -> Value
-```
-
-#### Parameters
-
-  - keyPath: - keyPath: The key path to use when getting the value in the `State`
 
 #### Returns
 
