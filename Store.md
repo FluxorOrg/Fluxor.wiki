@@ -95,7 +95,7 @@ var interceptors
 
 ### `dispatch(action:)`
 
-Dispatches an action and creates a new `State` by running the current `State` and the `Action`
+Dispatches an `Action` and creates a new `State` by running the current `State` and the `Action`
 through all registered `Reducer`s.
 
 ``` swift
@@ -107,7 +107,7 @@ Lastly the `Action` is dispatched to all registered `Effect`s.
 
 #### Parameters
 
-  - action: - action: The action to dispatch
+  - action: - action: The `Action` to dispatch
 
 ### `register(reducer:)`
 
@@ -119,7 +119,20 @@ public func register(reducer: Reducer<State>)
 
 #### Parameters
 
-  - reducer: - reducer: The reducer to register
+  - reducer: - reducer: The `Reducer` to register
+
+### `register(reducer:for:)`
+
+Registers the given `Reducer` for a slice of the `State`. The `Reducer` will be run for all subsequent actions.
+
+``` swift
+public func register<Substate>(reducer: Reducer<Substate>, for keyPath: WritableKeyPath<State, Substate>)
+```
+
+#### Parameters
+
+  - reducer: - reducer: The `Reducer` to register
+  - keyPath: - keyPath: The `KeyPath` for which the `Reducer` should be run
 
 ### `register(effects:)`
 
@@ -159,17 +172,17 @@ public func register(effect: Effect<Environment>)
 
 ### `register(interceptor:)`
 
-Registers the given interceptor. The interceptor will receive all subsequent actions and state changes.
+Registers the given `Interceptor`. The `Interceptor` will receive all subsequent `Action`s and state changes.
 
 ``` swift
 public func register<I: Interceptor>(interceptor: I) where I.State == State
 ```
 
-The associated type `State` on the interceptor must match the generic `State` on the `Store`.
+The associated type `State` on the `Interceptor` must match the generic `State` on the `Store`.
 
 #### Parameters
 
-  - interceptor: - interceptor: The interceptor to register
+  - interceptor: - interceptor: The `Interceptor` to register
 
 ### `select(_:)`
 
@@ -201,7 +214,7 @@ public func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
 
 #### Returns
 
-The `Value` in the `State`
+The current `Value` in the `State`
 
 ### `observe(_:)`
 
