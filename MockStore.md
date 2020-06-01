@@ -4,21 +4,21 @@ A `Mockstore` is intended to be used in unit tests where you want to set a new `
 or override the value coming out of `Selector`s.
 
 ``` swift
-public class MockStore<State: Encodable>: Store<State>
+public class MockStore<State: Encodable, Environment>: Store<State, Environment>
 ```
 
 ## Inheritance
 
-`Store<State>`
+`Store<State, Environment>`
 
 ## Initializers
 
-### `init(initialState:reducers:effects:)`
+### `init(initialState:environment:reducers:)`
 
 Initializes the `MockStore` with an initial `State`.
 
 ``` swift
-public override init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effects] = [])
+public override init(initialState: State, environment: Environment, reducers: [Reducer<State>] = [])
 ```
 
 #### Parameters

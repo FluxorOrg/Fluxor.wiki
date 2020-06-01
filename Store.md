@@ -3,7 +3,7 @@
 The `Store` is a centralized container for a single-source-of-truth `State`.
 
 ``` swift
-open class Store<State: Encodable>: ObservableObject
+open class Store<State: Encodable, Environment>: ObservableObject
 ```
 
 A `Store` is configured by registering all the desired `Reducer`s and  `Effects`s.
@@ -27,19 +27,19 @@ It is possible to intercept all `Action`s and `State` changes by registering an 
 
 ## Initializers
 
-### `init(initialState:reducers:effects:)`
+### `init(initialState:environment:reducers:)`
 
-Initializes the `Store` with an initial `State`.
+Initializes the `Store` with an initial `State`, an `Environment` and eventually `Reducer`s.
 
 ``` swift
-public init(initialState: State, reducers: [Reducer<State>] = [], effects: [Effects] = [])
+public init(initialState: State, environment: Environment, reducers: [Reducer<State>] = [])
 ```
 
 #### Parameters
 
   - initialState: - initialState: The initial `State` for the `Store`
+  - environment: - environment: The `Environment` to pass to `Effect`s
   - reducers: - reducers: The `Reducer`s to register
-  - effects: - effects: The `Effect`s to register
 
 ## Properties
 
@@ -65,6 +65,12 @@ var stateHashSink: AnyCancellable!
 
 ``` swift
 let actions
+```
+
+### `environment`
+
+``` swift
+let environment: Environment
 ```
 
 ### `reducers`
@@ -105,7 +111,7 @@ Lastly the `Action` is dispatched to all registered `Effect`s.
 
 ### `register(reducer:)`
 
-Registers the given reducer. The reducer will be run for all subsequent actions.
+Registers the given `Reducer`. The `Reducer` will be run for all subsequent actions.
 
 ``` swift
 public func register(reducer: Reducer<State>)
@@ -117,15 +123,39 @@ public func register(reducer: Reducer<State>)
 
 ### `register(effects:)`
 
-Registers the given effects. The effects will receive all subsequent actions.
+Registers the given `Effects`. The `Effects` will receive all subsequent actions.
 
 ``` swift
-public func register(effects: Effects)
+public func register<E: Effects>(effects: E) where E.Environment == Environment
 ```
 
 #### Parameters
 
-  - effects: - effects: The effects type to register
+  - effects: - effects: The `Effects` to register
+
+### `register(effects:)`
+
+Registers the given `Effect`s. The `Effect`s will receive all subsequent actions.
+
+``` swift
+public func register(effects: [Effect<Environment>])
+```
+
+#### Parameters
+
+  - effects: - effects: The array of `Effect`s to register
+
+### `register(effect:)`
+
+Registers the given `Effect`. The `Effect` will receive all subsequent actions.
+
+``` swift
+public func register(effect: Effect<Environment>)
+```
+
+#### Parameters
+
+  - effect: - effect: The `Effect` to register
 
 ### `register(interceptor:)`
 

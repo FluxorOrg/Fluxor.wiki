@@ -8,10 +8,16 @@ public protocol Effects
 
 ## Requirements
 
+## Environment
+
+``` swift
+associatedtype Environment
+```
+
 ## enabledEffects
 
 The `Effect`s to register on the `Store`.
 
 ``` swift
-var enabledEffects: [Effect]
+var enabledEffects: [Effect<Environment>]
 ```

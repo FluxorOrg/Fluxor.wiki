@@ -10,13 +10,13 @@ public class ValueBinding<Value, UpdateValue>
 
 ## Initializers
 
-### `init(store:selector:actionTemplateForValue:)`
+### `init(store:selector:actionTemplate:)`
 
 Initializes the `ValueBinding` with a `Selector`, a closure returning an `ActionTemplate`
 and the `Store` from where to select and dispatch `Action`s.
 
 ``` swift
-public init<State: Encodable>(store: Store<State>, selector: Fluxor.Selector<State, Value>, actionTemplateForValue: @escaping (Value) -> ActionTemplate<UpdateValue>)
+public init<State: Encodable, Environment>(store: Store<State, Environment>, selector: Fluxor.Selector<State, Value>, actionTemplate: @escaping (Value) -> ActionTemplate<UpdateValue>)
 ```
 
 #### Parameters
@@ -31,7 +31,7 @@ Initializes the `ValueBinding` with a `Selector`, a closure returning an `Action
 and the `Store` from where to select and dispatch `Action`s.
 
 ``` swift
-public convenience init<State: Encodable>(store: Store<State>, selector: Fluxor.Selector<State, Value>, actionTemplate: ActionTemplate<UpdateValue>)
+public convenience init<State: Encodable, Environment>(store: Store<State, Environment>, selector: Fluxor.Selector<State, Value>, actionTemplate: ActionTemplate<UpdateValue>)
 ```
 
 #### Parameters

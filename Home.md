@@ -30,7 +30,8 @@
     A `Mockstore` is intended to be used in unit tests where you want to set a new `State` directly
     or override the value coming out of `Selector`s.
   - [TestInterceptor](/TestInterceptor):
-    A `Interceptor` to use in unit tests, to assert specific `Action`s are dispatched.
+    An `Interceptor` to use in unit tests, to assert specific `Action`s are dispatched.
+  - [TestInterceptor.WaitingError](/TestInterceptor_WaitingError)
 
 # Protocols
 
