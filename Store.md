@@ -79,10 +79,10 @@ let environment: Environment
 var reducers
 ```
 
-### `effectCancellables`
+### `effects`
 
 ``` swift
-var effectCancellables
+var effects
 ```
 
 ### `interceptors`
@@ -134,6 +134,18 @@ public func register<Substate>(reducer: Reducer<Substate>, for keyPath: Writable
   - reducer: - reducer: The `Reducer` to register
   - keyPath: - keyPath: The `KeyPath` for which the `Reducer` should be run
 
+### `unregister(reducer:)`
+
+Unregisters the given `Reducer`. The `Reducer` will no longer be run when `Action`s are dispatched.
+
+``` swift
+public func unregister<SomeState>(reducer: Reducer<SomeState>)
+```
+
+#### Parameters
+
+  - reducer: - reducer: The `Reducer` to unregister
+
 ### `register(effects:)`
 
 Registers the given `Effects`. The `Effects` will receive all subsequent actions.
@@ -166,9 +178,23 @@ Registers the given `Effect`. The `Effect` will receive all subsequent actions.
 public func register(effect: Effect<Environment>)
 ```
 
+Only `Effect`s registered from a type conforming to `Effects` can be unregistered.
+
 #### Parameters
 
   - effect: - effect: The `Effect` to register
+
+### `unregisterEffects(ofType:)`
+
+Unregisters the given `Effects`. The `Effects` will no longer receive any actions.
+
+``` swift
+public func unregisterEffects<E: Effects>(ofType effects: E.Type) where E.Environment == Environment
+```
+
+#### Parameters
+
+  - effects: - effects: The `Effects` to register
 
 ### `register(interceptor:)`
 
@@ -178,11 +204,22 @@ Registers the given `Interceptor`. The `Interceptor` will receive all subsequent
 public func register<I: Interceptor>(interceptor: I) where I.State == State
 ```
 
-The associated type `State` on the `Interceptor` must match the generic `State` on the `Store`.
-
 #### Parameters
 
   - interceptor: - interceptor: The `Interceptor` to register
+
+### `unregisterInterceptors(ofType:)`
+
+Unregisters all registered `Interceptor`s of the given type.
+The `Interceptor`s will no longer receive any `Action`s or state changes.
+
+``` swift
+public func unregisterInterceptors<I: Interceptor>(ofType interceptor: I.Type) where I.State == State
+```
+
+#### Parameters
+
+  - interceptor: - interceptor: The type of`Interceptor` to unregister
 
 ### `select(_:)`
 
@@ -215,6 +252,38 @@ public func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
 #### Returns
 
 The current `Value` in the `State`
+
+### `createCancellables(for:)`
+
+Creates `Cancellable`s for the given `Effect`s.
+
+``` swift
+private func createCancellables(for effects: [Effect<Environment>]) -> [AnyCancellable]
+```
+
+#### Parameters
+
+  - effects: - effects: The `Effect`s to create `Cancellable`s for
+
+#### Returns
+
+The `Cancellable`s for the given `Effect`s
+
+### `createCancellable(for:)`
+
+Creates `Cancellable` for the given `Effect`.
+
+``` swift
+private func createCancellable(for effect: Effect<Environment>) -> AnyCancellable
+```
+
+#### Parameters
+
+  - effect: - effect: The `Effect` to create `Cancellable` for
+
+#### Returns
+
+The `Cancellable` for the given `Effect`
 
 ### `observe(_:)`
 

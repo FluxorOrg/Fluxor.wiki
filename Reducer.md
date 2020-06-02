@@ -8,12 +8,12 @@ public struct Reducer<State>
 
 ## Initializers
 
-### `init(reduce:)`
+### `init(id:reduce:)`
 
 Creates a `Reducer` from a `reduce` function.
 
 ``` swift
-public init(reduce: @escaping (_ state: inout State, _ action: Action) -> Void)
+public init(id: String = UUID().uuidString, reduce: @escaping (_ state: inout State, _ action: Action) -> Void)
 ```
 
 The `reduce` function is a pure function which takes the a `State` and an `Action` and returns a new `State`.
@@ -24,12 +24,12 @@ The `reduce` function is a pure function which takes the a `State` and an `Actio
   - state: - state: The `State` to mutate
   - action: - action: The `Action` dispatched
 
-### `init(_:)`
+### `init(id:_:)`
 
 Creates a `Reducer` from a list of `ReduceOn`s.
 
 ``` swift
-public init(_ reduceOns: ReduceOn<State>)
+public init(id: String = UUID().uuidString, _ reduceOns: ReduceOn<State>)
 ```
 
 #### Parameters
@@ -37,6 +37,14 @@ public init(_ reduceOns: ReduceOn<State>)
   - reduceOns: - reduceOns: The `ReduceOn`s which the created `Reducer` should contain
 
 ## Properties
+
+### `id`
+
+An unique identifier used when registering/unregistering the `Reducer` on the `Store`.
+
+``` swift
+let id: String
+```
 
 ### `reduce`
 

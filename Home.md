@@ -31,7 +31,8 @@
     or override the value coming out of `Selector`s.
   - [TestInterceptor](/TestInterceptor):
     An `Interceptor` to use in unit tests, to assert specific `Action`s are dispatched.
-  - [TestInterceptor.WaitingError](/TestInterceptor_WaitingError)
+  - [TestInterceptor.WaitingError](/TestInterceptor_WaitingError):
+    Errors waiting for intercepted `Action`s
 
 # Protocols
 

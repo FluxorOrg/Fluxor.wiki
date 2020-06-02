@@ -29,3 +29,11 @@ func actionDispatched(action: Action, oldState: State, newState: State)
   - action: - action: The `Action` dispatched
   - oldState: - oldState: The `State` before the `Action` was dispatched
   - newState: - newState: The `State` after the `Action` was dispatched
+
+## id
+
+The identifier for the `Interceptor`
+
+``` swift
+var id: String
+```

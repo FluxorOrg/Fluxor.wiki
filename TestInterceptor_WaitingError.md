@@ -1,5 +1,7 @@
 # TestInterceptor.WaitingError
 
+Errors waiting for intercepted `Action`s
+
 ``` swift
 public enum WaitingError
 ```

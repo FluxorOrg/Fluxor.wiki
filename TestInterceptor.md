@@ -46,6 +46,14 @@ public func actionDispatched(action: Action, oldState: State, newState: State)
 
 ### `waitForActions(expectedNumberOfActions:timeout:)`
 
+Waits for the expected number of `Action`s to be intercepted.
+If the expected number of `Action`s are not intercepted before the timout an error is thrown.
+
 ``` swift
 public func waitForActions(expectedNumberOfActions: Int, timeout: TimeInterval = 1) throws
 ```
+
+#### Parameters
+
+  - expectedNumberOfActions: - expectedNumberOfActions: The number of `Action`s to wait for
+  - timeout: - timeout: The waiting time before failing (in seconds)
