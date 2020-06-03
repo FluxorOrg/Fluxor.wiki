@@ -16,6 +16,11 @@
     A part of a `Reducer` which only gets triggered on certain `Action`s or `ActionTemplate`s.
   - [Selector](/Selector):
     A type which takes a `State` and returns a `Value` from it.
+  - [Selector1](/Selector1)
+  - [Selector2](/Selector2)
+  - [Selector3](/Selector3)
+  - [Selector4](/Selector4)
+  - [Selector5](/Selector5)
   - [Store](/Store):
     The `Store` is a centralized container for a single-source-of-truth `State`.
   - [ObservableValue](/ObservableValue):
