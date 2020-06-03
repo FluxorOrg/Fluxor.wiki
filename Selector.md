@@ -59,7 +59,15 @@ let map: (State) -> Value
 The latest value for a state hash.
 
 ``` swift
-var result: (stateHash: UUID?, value: Value)?
+var result: (stateHash: UUID, value: Value)?
+```
+
+### `id`
+
+An unique identifier used when overriding the `Selector` on the `MockStore`.
+
+``` swift
+let id
 ```
 
 ## Methods
@@ -125,22 +133,8 @@ func map(_ state: State, stateHash: UUID) -> Value
 #### Parameters
 
   - state: - state: The `State` to select from
-  - stateHash: - stateHash: The hash of the state to select from
+  - stateHash: - stateHash: The hash of the `State` to select from
 
 #### Returns
 
 The `Value` mapped with the `projector`
-
-### `mockResult(value:)`
-
-**Test support:** Mock the result of the `Selector`. Should only be used by `MockStore` in `FluxorTestSupport`.
-
-``` swift
-public func mockResult(value: Value)
-```
-
-If the selector is mocked the `stateHash` will be nil and `map` will always return the `value`.
-
-#### Parameters
-
-  - value: - value: The value to use as result

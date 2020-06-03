@@ -226,7 +226,7 @@ public func unregisterInterceptors<I: Interceptor>(ofType interceptor: I.Type) w
 Creates a `Publisher` for a `Selector`.
 
 ``` swift
-public func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Value, Never>
+open func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Value, Never>
 ```
 
 #### Parameters
@@ -242,7 +242,7 @@ A `Publisher` for the `Value` in the `State`
 Gets the current value in the `State` for a `Selector`.
 
 ``` swift
-public func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
+open func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
 ```
 
 #### Parameters

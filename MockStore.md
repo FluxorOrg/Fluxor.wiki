@@ -43,6 +43,12 @@ var stateChanges: [(action: Action, oldState: State, newState: State)]
 let setState
 ```
 
+### `overridenSelectorValues`
+
+``` swift
+var overridenSelectorValues
+```
+
 ### `testInterceptor`
 
 ``` swift
@@ -71,9 +77,29 @@ Overrides the `Selector` with a 'default' value.
 public func overrideSelector<Value>(_ selector: Selector<State, Value>, value: Value)
 ```
 
-When a `Selector` is overriden it will always give the same value.
+When a `Selector` is overriden it will always give the same value when used to select from this `MockStore`.
 
 #### Parameters
 
   - selector: - selector: The `Selector` to override
-  - value: - value: The value the `Selector` should give
+  - value: - value: The value the `Selector` should give when selecting
+
+### `resetOverriddenSelectors()`
+
+Resets all overridden `Selector`s on this `MockStore`.
+
+``` swift
+public func resetOverriddenSelectors()
+```
+
+### `select(_:)`
+
+``` swift
+public override func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Value, Never>
+```
+
+### `selectCurrent(_:)`
+
+``` swift
+public override func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
+```
