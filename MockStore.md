@@ -4,7 +4,7 @@ A `MockStore` is intended to be used in unit tests where you want to observe
 which `Action`s are dispatched and manipulate the `State` and `Selector`s.
 
 ``` swift
-public class MockStore<State: Encodable, Environment>: Store<State, Environment>
+public class MockStore<State, Environment>: Store<State, Environment>
 ```
 
 ## Inheritance

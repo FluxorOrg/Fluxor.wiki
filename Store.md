@@ -3,7 +3,7 @@
 The `Store` is a centralized container for a single-source-of-truth `State`.
 
 ``` swift
-open class Store<State: Encodable, Environment>: ObservableObject
+open class Store<State, Environment>: ObservableObject
 ```
 
 A `Store` is configured by registering all the desired `Reducer`s and  `Effects`.

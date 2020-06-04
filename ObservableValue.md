@@ -18,7 +18,7 @@ public class ObservableValue<Value>: ObservableObject
 Initializes the `ObservableValue` with a `Selector` and the `Store` from where to select.
 
 ``` swift
-public init<State: Encodable, Environment>(store: Store<State, Environment>, selector: Selector<State, Value>)
+public init<State, Environment>(store: Store<State, Environment>, selector: Selector<State, Value>)
 ```
 
 #### Parameters
