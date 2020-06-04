@@ -36,7 +36,7 @@
     The `current` property will always hold the current `Value` in the `State` and when
     one of the `update` functions are called, an `Action` is dispatched on the `Store`.
   - [EffectRunner](/EffectRunner):
-    A helper for running `Effect`s in tests.
+    The `EffectRunner` can be used to run `Effect`s with a specified `Action`.
   - [MockStore](/MockStore):
     A `MockStore` is intended to be used in unit tests where you want to observe
     which `Action`s are dispatched and manipulate the `State` and `Selector`s.
