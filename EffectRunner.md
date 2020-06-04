@@ -1,5 +1,7 @@
 # EffectRunner
 
+A helper for running `Effect`s in tests.
+
 ``` swift
 public struct EffectRunner
 ```

@@ -10,6 +10,8 @@ public protocol Effects
 
 ## Environment
 
+The environment set up in the `Store` passed to every `Effect`.
+
 ``` swift
 associatedtype Environment
 ```

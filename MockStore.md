@@ -1,7 +1,7 @@
 # MockStore
 
-A `Mockstore` is intended to be used in unit tests where you want to set a new `State` directly
-or override the value coming out of `Selector`s.
+A `MockStore` is intended to be used in unit tests where you want to observe
+which `Action`s are dispatched and manipulate the `State` and `Selector`s.
 
 ``` swift
 public class MockStore<State: Encodable, Environment>: Store<State, Environment>

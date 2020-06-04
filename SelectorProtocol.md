@@ -38,4 +38,4 @@ func map(_ state: State) -> Value
 
 ### Returns
 
-The `Value` mapped with the `projector`
+The `Value` mapped from the `State`

@@ -6,7 +6,9 @@ The `Store` is a centralized container for a single-source-of-truth `State`.
 open class Store<State: Encodable, Environment>: ObservableObject
 ```
 
-A `Store` is configured by registering all the desired `Reducer`s and  `Effects`s.
+A `Store` is configured by registering all the desired `Reducer`s and  `Effects`.
+
+An `Environment` can be set up to enable dependency injection in `Effect`s.
 
 ## Usage
 
@@ -44,6 +46,8 @@ public init(initialState: State, environment: Environment, reducers: [Reducer<St
 ## Properties
 
 ### `state`
+
+The state of the `Store`. It can only be modified by the registered `Reducer`s when `Action`s are dispatched.
 
 ``` swift
 var state: State
