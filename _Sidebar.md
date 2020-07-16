@@ -20,7 +20,6 @@
   - [Store](/Store)
   - [TestInterceptor](/TestInterceptor)
   - [TestInterceptor.WaitingError](/TestInterceptor.WaitingError)
-  - [ValueBinding](/ValueBinding)
 
 </details>
 

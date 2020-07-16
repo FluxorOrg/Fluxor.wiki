@@ -310,7 +310,7 @@ An `ObservableValue` based on the given `Selector`
 Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
-func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
+func binding<Value>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: ActionTemplate<Value>) -> Binding<Value>
 ```
 
 When the value is updated an `Action`, created from the `ActionTemplate`, is dispatched on the `Store`.
@@ -322,14 +322,14 @@ When the value is updated an `Action`, created from the `ActionTemplate`, is dis
 
 #### Returns
 
-An `ValueBinding` based on the given `Selector` and `ActionTemplate`
+A `Binding` based on the given `Selector` and `ActionTemplate`
 
 ### `binding(get:enable:disable:)`
 
-Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`s for enabling and disabling the value.
+Creates a `Binding` from the given `Selector` and `ActionTemplate`s for enabling and disabling the value.
 
 ``` swift
-func binding(get selector: Fluxor.Selector<State, Bool>, enable enableActionTemplate: ActionTemplate<Void>, disable disableActionTemplate: ActionTemplate<Void>) -> ValueBinding<Bool, Void>
+func binding(get selector: Fluxor.Selector<State, Bool>, enable enableActionTemplate: ActionTemplate<Void>, disable disableActionTemplate: ActionTemplate<Void>) -> Binding<Bool>
 ```
 
 When the value is enabled/disabled, an `Action`, created from one of the `ActionTemplate`s,
@@ -343,25 +343,24 @@ is dispatched on the `Store`.
 
 #### Returns
 
-An `ValueBinding` based on the given `Selector` and `ActionTemplate`s
+A `Binding` based on the given `Selector` and `ActionTemplate`s
 
 ### `binding(get:send:)`
 
-Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`.
+Creates a `Binding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
-func binding<Value, UpdateValue>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: @escaping (_ value: Value) -> ActionTemplate<UpdateValue>) -> ValueBinding<Value, UpdateValue>
+func binding<Value>(get selector: Fluxor.Selector<State, Value>, send action: @escaping (_ value: Value) -> Action) -> Binding<Value>
 ```
 
-When the value is updated an `Action`, created from the `ActionTemplate` (returned by the closure),
-is dispatched on the `Store`.
+When the value is updated an `Action` (returned by the closure), is dispatched on the `Store`.
 
 #### Parameters
 
   - selector: - selector: The `Selector`s to use for getting the current value
-  - actionTemplate: - actionTemplate: A closure used to decide which`ActionTemplate` to use for dispatching an `Action` when the value changes
+  - action: - action: A closure used to decide which `ActionTemplate` to use for dispatching an `Action` when the value changes
   - value: - value: The value used to decide which `ActionTemplate` to use for the update. This can either be the current value or the one used for the update
 
 #### Returns
 
-An `ValueBinding` based on the given `Selector` and `ActionTemplate`
+A `Binding` based on the given `Selector` and `ActionTemplate`

@@ -31,10 +31,6 @@
   - [ObservableValue](/ObservableValue):
     An `ObservableValue` can be wrapped in an `ObservedObject`property wrapper.
     With the given `Selector` it selects a slice of the `State` for SwiftUI to automatically observe.
-  - [ValueBinding](/ValueBinding):
-    An `ValueBinding` can be used as a two-way connection between a slice of the `Store` and a `View`.
-    The `current` property will always hold the current `Value` in the `State` and when
-    one of the `update` functions are called, an `Action` is dispatched on the `Store`.
   - [EffectRunner](/EffectRunner):
     The `EffectRunner` can be used to run `Effect`s with a specified `Action`.
   - [MockStore](/MockStore):
