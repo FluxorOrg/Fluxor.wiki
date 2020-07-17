@@ -53,6 +53,14 @@ The state of the `Store`. It can only be modified by the registered `Reducer`s w
 var state: State
 ```
 
+### `environment`
+
+The environment passed to the `Effects`. The `Environment` can contain services and other dependencies.
+
+``` swift
+let environment: Environment
+```
+
 ### `stateHash`
 
 ``` swift
@@ -69,12 +77,6 @@ var stateHashSink: AnyCancellable!
 
 ``` swift
 let actions
-```
-
-### `environment`
-
-``` swift
-let environment: Environment
 ```
 
 ### `reducers`
