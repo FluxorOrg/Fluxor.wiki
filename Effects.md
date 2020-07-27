@@ -8,14 +8,6 @@ public protocol Effects
 
 ## Requirements
 
-## Environment
-
-The environment set up in the `Store` passed to every `Effect`.
-
-``` swift
-associatedtype Environment
-```
-
 ## enabledEffects
 
 The `Effect`s to register on the `Store`.

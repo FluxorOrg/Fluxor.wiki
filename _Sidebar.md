@@ -1,35 +1,35 @@
 <details>
 <summary>Types</summary>
 
-  - [ActionTemplate](/ActionTemplate)
-  - [AnonymousAction](/AnonymousAction)
-  - [AnyCodable](/AnyCodable)
-  - [Effect](/Effect)
-  - [EffectRunner](/EffectRunner)
-  - [MockStore](/MockStore)
-  - [ObservableValue](/ObservableValue)
-  - [PrintInterceptor](/PrintInterceptor)
-  - [ReduceOn](/ReduceOn)
-  - [Reducer](/Reducer)
-  - [Selector](/Selector)
-  - [Selector1](/Selector1)
-  - [Selector2](/Selector2)
-  - [Selector3](/Selector3)
-  - [Selector4](/Selector4)
-  - [Selector5](/Selector5)
-  - [Store](/Store)
-  - [TestInterceptor](/TestInterceptor)
-  - [TestInterceptor.WaitingError](/TestInterceptor.WaitingError)
+  - [ActionTemplate](./ActionTemplate)
+  - [AnonymousAction](./AnonymousAction)
+  - [AnyCodable](./AnyCodable)
+  - [Effect](./Effect)
+  - [EffectRunner](./EffectRunner)
+  - [MockStore](./MockStore)
+  - [ObservableValue](./ObservableValue)
+  - [PrintInterceptor](./PrintInterceptor)
+  - [ReduceOn](./ReduceOn)
+  - [Reducer](./Reducer)
+  - [Selector](./Selector)
+  - [Selector1](./Selector1)
+  - [Selector2](./Selector2)
+  - [Selector3](./Selector3)
+  - [Selector4](./Selector4)
+  - [Selector5](./Selector5)
+  - [Store](./Store)
+  - [TestInterceptor](./TestInterceptor)
+  - [TestInterceptor.WaitingError](./TestInterceptor.WaitingError)
 
 </details>
 
 <details>
 <summary>Protocols</summary>
 
-  - [Action](/Action)
-  - [Effects](/Effects)
-  - [IdentifiableAction](/IdentifiableAction)
-  - [Interceptor](/Interceptor)
-  - [SelectorProtocol](/SelectorProtocol)
+  - [Action](./Action)
+  - [Effects](./Effects)
+  - [IdentifiableAction](./IdentifiableAction)
+  - [Interceptor](./Interceptor)
+  - [SelectorProtocol](./SelectorProtocol)
 
 </details>

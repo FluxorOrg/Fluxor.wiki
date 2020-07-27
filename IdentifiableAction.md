@@ -8,7 +8,7 @@ public protocol IdentifiableAction: Action
 
 ## Inheritance
 
-[`Action`](/Action)
+[`Action`](./Action)
 
 ## Requirements
 

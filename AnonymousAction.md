@@ -8,7 +8,7 @@ public struct AnonymousAction<Payload>: IdentifiableAction
 
 ## Inheritance
 
-`Encodable`, [`IdentifiableAction`](/IdentifiableAction)
+`Encodable`, [`IdentifiableAction`](./IdentifiableAction)
 
 ## Properties
 
@@ -26,12 +26,6 @@ The `Payload` for the `AnonymousAction`
 
 ``` swift
 var payload: Payload
-```
-
-### `encodablePayload`
-
-``` swift
-var encodablePayload: [String: AnyCodable]?
 ```
 
 ## Methods

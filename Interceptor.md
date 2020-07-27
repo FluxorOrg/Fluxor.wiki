@@ -8,14 +8,6 @@ public protocol Interceptor
 
 ## Requirements
 
-## State
-
-The type of `State` the `Interceptor` will get.
-
-``` swift
-associatedtype State
-```
-
 ## actionDispatched(action:oldState:newState:)
 
 The function called when an `Action` is dispatched on a `Store`.

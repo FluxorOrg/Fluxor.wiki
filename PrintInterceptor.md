@@ -8,7 +8,7 @@ public class PrintInterceptor<State: Encodable>: Interceptor
 
 ## Inheritance
 
-[`Interceptor`](/Interceptor)
+[`Interceptor`](./Interceptor)
 
 ## Initializers
 
@@ -18,20 +18,6 @@ Initializes the `PrintInterceptor`.
 
 ``` swift
 public convenience init()
-```
-
-### `init(print:)`
-
-``` swift
-internal init(print: @escaping (String) -> Void)
-```
-
-## Properties
-
-### `print`
-
-``` swift
-let print: (String) -> Void
 ```
 
 ## Methods

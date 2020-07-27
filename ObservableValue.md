@@ -35,9 +35,3 @@ The current value. This will change everytime the `State` in the `Store` changes
 ``` swift
 var current: Value
 ```
-
-### `cancellable`
-
-``` swift
-var cancellable: AnyCancellable!
-```

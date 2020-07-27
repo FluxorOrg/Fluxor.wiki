@@ -61,42 +61,6 @@ The environment passed to the `Effects`. The `Environment` can contain services 
 let environment: Environment
 ```
 
-### `stateHash`
-
-``` swift
-var stateHash
-```
-
-### `stateHashSink`
-
-``` swift
-var stateHashSink: AnyCancellable!
-```
-
-### `actions`
-
-``` swift
-let actions
-```
-
-### `reducers`
-
-``` swift
-var reducers
-```
-
-### `effects`
-
-``` swift
-var effects
-```
-
-### `interceptors`
-
-``` swift
-var interceptors
-```
-
 ## Methods
 
 ### `dispatch(action:)`
@@ -258,38 +222,6 @@ open func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
 #### Returns
 
 The current `Value` in the `State`
-
-### `createCancellables(for:)`
-
-Creates `Cancellable`s for the given `Effect`s.
-
-``` swift
-private func createCancellables(for effects: [Effect<Environment>]) -> [AnyCancellable]
-```
-
-#### Parameters
-
-  - effects: - effects: The `Effect`s to create `Cancellable`s for
-
-#### Returns
-
-The `Cancellable`s for the given `Effect`s
-
-### `createCancellable(for:)`
-
-Creates `Cancellable` for the given `Effect`.
-
-``` swift
-private func createCancellable(for effect: Effect<Environment>) -> AnyCancellable
-```
-
-#### Parameters
-
-  - effect: - effect: The `Effect` to create `Cancellable` for
-
-#### Returns
-
-The `Cancellable` for the given `Effect`
 
 ### `observe(_:)`
 

@@ -8,7 +8,7 @@ public class TestInterceptor<State>: Interceptor
 
 ## Inheritance
 
-[`Interceptor`](/Interceptor)
+[`Interceptor`](./Interceptor)
 
 ## Initializers
 
@@ -28,12 +28,6 @@ A list of `Action`s and `State`s intercepted.
 
 ``` swift
 var stateChanges: [(action: Action, oldState: State, newState: State)]
-```
-
-### `expectation`
-
-``` swift
-var expectation: XCTestExpectation?
 ```
 
 ## Methods

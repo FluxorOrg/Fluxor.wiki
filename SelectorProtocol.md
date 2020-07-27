@@ -8,22 +8,6 @@ public protocol SelectorProtocol
 
 ## Requirements
 
-## State
-
-The input for the `Selector`.
-
-``` swift
-associatedtype State
-```
-
-## Value
-
-The output of the `Selector`,
-
-``` swift
-associatedtype Value
-```
-
 ## map(\_:)
 
 A pure function which takes a `State` and returns a `Value` from it.

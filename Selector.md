@@ -10,7 +10,7 @@ public class Selector<State, Value>: SelectorProtocol
 
 ## Inheritance
 
-[`SelectorProtocol`](/SelectorProtocol)
+[`SelectorProtocol`](./SelectorProtocol)
 
 ## Initializers
 
@@ -46,22 +46,6 @@ An unique identifier used when overriding the `Selector` on the `MockStore`.
 
 ``` swift
 let id
-```
-
-### `_projector`
-
-The closue used for the mapping.
-
-``` swift
-let _projector: (State) -> Value
-```
-
-### `result`
-
-The latest value for a state hash.
-
-``` swift
-var result: (stateHash: UUID, value: Value)?
 ```
 
 ## Methods
@@ -167,33 +151,3 @@ static func with<S1, S2, S3, S4, S5>(_ selector1: S1, _ selector2: S2, _ selecto
 #### Returns
 
 A `Selector` from the given `Selector`s and the `projector` function
-
-### `setResult(value:forStateHash:)`
-
-Sets the value and the corresponding `stateHash`.
-
-``` swift
-func setResult(value: Value, forStateHash stateHash: UUID)
-```
-
-#### Parameters
-
-  - value: - value: The value to save
-  - stateHash: - stateHash: The hash of the state the value was selected from
-
-### `map(_:stateHash:)`
-
-Selects the `Value` from the `State` based on the subclass's `map` function and saves the result.
-
-``` swift
-func map(_ state: State, stateHash: UUID) -> Value
-```
-
-#### Parameters
-
-  - state: - state: The `State` to select from
-  - stateHash: - stateHash: The hash of the `State` to select from
-
-#### Returns
-
-The `Value` mapped with the `projector`

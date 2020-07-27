@@ -37,24 +37,6 @@ All the `Action`s and state changes that has happened.
 var stateChanges: [(action: Action, oldState: State, newState: State)]
 ```
 
-### `setState`
-
-``` swift
-let setState
-```
-
-### `overridenSelectorValues`
-
-``` swift
-var overridenSelectorValues
-```
-
-### `testInterceptor`
-
-``` swift
-let testInterceptor
-```
-
 ## Methods
 
 ### `setState(newState:)`

@@ -8,6 +8,12 @@ public enum Effect<Environment>
 
 An `Effect` can:
 
+  - give a new `Action` to dispatch (a `dispatchingOne` effect)
+
+  - give an array of new `Action`s to dispatch (a `dispatchingMultiple` effect)
+
+  - give nothing (a `nonDispatching` effect)
+
 ## Enumeration Cases
 
 ### `dispatchingOne`
