@@ -45,6 +45,8 @@
 
   - [Action](./Action):
     An event happening in an application.
+  - [EncodableAction](./EncodableAction):
+    An `Action` which can be encoded.
   - [IdentifiableAction](./IdentifiableAction):
     An `Action` with an identifier.
   - [Effects](./Effects):

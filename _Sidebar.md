@@ -28,6 +28,7 @@
 
   - [Action](./Action)
   - [Effects](./Effects)
+  - [EncodableAction](./EncodableAction)
   - [IdentifiableAction](./IdentifiableAction)
   - [Interceptor](./Interceptor)
   - [SelectorProtocol](./SelectorProtocol)
