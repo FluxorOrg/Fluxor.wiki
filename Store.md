@@ -25,7 +25,21 @@ It is possible to intercept all `Action`s and `State` changes by registering an 
 
 ## Inheritance
 
-`ObservableObject`
+`ObservableObject`, `Subscriber`
+
+## Nested Type Aliases
+
+### `Input`
+
+``` swift
+public typealias Input = Action
+```
+
+### `Failure`
+
+``` swift
+public typealias Failure = Never
+```
 
 ## Initializers
 
@@ -222,6 +236,24 @@ open func selectCurrent<Value>(_ selector:​ Selector<State, Value>) -> Value
 #### Returns
 
 The current `Value` in the `State`
+
+### `receive(subscription:​)`
+
+``` swift
+public func receive(subscription:​ Subscription)
+```
+
+### `receive(_:​)`
+
+``` swift
+public func receive(_ input:​ Action) -> Subscribers.Demand
+```
+
+### `receive(completion:​)`
+
+``` swift
+public func receive(completion:​ Subscribers.Completion<Never>)
+```
 
 ### `observe(_:​)`
 
