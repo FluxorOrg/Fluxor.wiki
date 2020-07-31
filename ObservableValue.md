@@ -4,7 +4,7 @@ An `ObservableValue` can be wrapped in an `ObservedObject`property wrapper.
 With the given `Selector` it selects a slice of the `State` for SwiftUI to automatically observe.
 
 ``` swift
-public class ObservableValue<Value>: ObservableObject
+public class ObservableValue<Value>:​ ObservableObject
 ```
 
 ## Inheritance
@@ -13,18 +13,18 @@ public class ObservableValue<Value>: ObservableObject
 
 ## Initializers
 
-### `init(store:selector:)`
+### `init(store:​selector:​)`
 
 Initializes the `ObservableValue` with a `Selector` and the `Store` from where to select.
 
 ``` swift
-public init<State, Environment>(store: Store<State, Environment>, selector: Selector<State, Value>)
+public init<State, Environment>(store:​ Store<State, Environment>, selector:​ Selector<State, Value>)
 ```
 
 #### Parameters
 
-  - store: - store: The `Store` to select from
-  - selector: - selector: The `Selector`s to use for selecting
+  - store:​ - store:​ The `Store` to select from
+  - selector:​ - selector:​ The `Selector`s to use for selecting
 
 ## Properties
 
@@ -33,5 +33,5 @@ public init<State, Environment>(store: Store<State, Environment>, selector: Sele
 The current value. This will change everytime the `State` in the `Store` changes
 
 ``` swift
-var current: Value
+var current:​ Value
 ```

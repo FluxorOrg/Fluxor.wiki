@@ -13,7 +13,7 @@ public protocol Effects
 The `Effect`s to register on the `Store`.
 
 ``` swift
-var enabledEffects: [Effect<Environment>]
+var enabledEffects:​ [Effect<Environment>]
 ```
 
 ## id
@@ -21,5 +21,5 @@ var enabledEffects: [Effect<Environment>]
 The identifier for the `Effects`
 
 ``` swift
-var id: String
+var id:​ String
 ```

@@ -3,7 +3,7 @@
 An `Action` which can be encoded.
 
 ``` swift
-public protocol EncodableAction: Action, Encodable
+public protocol EncodableAction:​ Action, Encodable
 ```
 
 ## Inheritance
@@ -12,12 +12,12 @@ public protocol EncodableAction: Action, Encodable
 
 ## Requirements
 
-## encode(with:)
+## encode(with:​)
 
 To enable encoding of the `Action` this helper function is needed.
 
 ``` swift
-func encode(with encoder: JSONEncoder) -> Data?
+func encode(with encoder:​ JSONEncoder) -> Data?
 ```
 
 `JSONEncoder` can't encode an `Encodable` type unless it has the specific type.

@@ -17,5 +17,5 @@ public enum WaitingError
 The `TestInterceptor` didn't receive the expected number of `Action`s.
 
 ``` swift
-case expectedCountNotReached(message: String)
+case expectedCountNotReached(message:​ String)
 ```
