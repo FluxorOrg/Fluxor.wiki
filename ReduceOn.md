@@ -8,35 +8,35 @@ public struct ReduceOn<State>
 
 ## Initializers
 
-### `init(_:​reduce:​)`
+### `init(_:reduce:)`
 
 Creates a `ReduceOn` which only runs `reduce` with actions of the type specificed in `actionType`.
 
 ``` swift
-public init<A:​ Action>(_ actionType:​ A.Type, reduce:​ @escaping (_ state:​ inout State, _ action:​ A) -> Void)
+public init<A: Action>(_ actionType: A.Type, reduce: @escaping (_ state: inout State, _ action: A) -> Void)
 ```
 
 #### Parameters
 
-  - actionType:​ - actionType:​ The type of `Action` to filter on
-  - reduce:​ - reduce:​ A pure function which takes a `State` and an `Action` and returns a new `State`.
-  - state:​ - state:​ The `State` to mutate
-  - action:​ - action:​ The `Action` dispatched
+  - actionType: The type of `Action` to filter on
+  - reduce: A pure function which takes a `State` and an `Action` and returns a new `State`.
+  - state: The `State` to mutate
+  - action: The `Action` dispatched
 
-### `init(_:​reduce:​)`
+### `init(_:reduce:)`
 
 Creates a `ReduceOn` which only runs `reduce` with actions created from the specificed `ActionTemplate`s.
 
 ``` swift
-public init<Payload>(_ actionTemplates:​ ActionTemplate<Payload>, reduce:​ @escaping (_ state:​ inout State, _ action:​ AnonymousAction<Payload>) -> Void)
+public init<Payload>(_ actionTemplates: ActionTemplate<Payload>, reduce: @escaping (_ state: inout State, _ action: AnonymousAction<Payload>) -> Void)
 ```
 
 #### Parameters
 
-  - actionTemplates:​ - actionTemplates:​ The `ActionTemplate`s to filter on
-  - reduce:​ - reduce:​ A pure function which takes a `State` and an `Action` and returns a new `State`.
-  - state:​ - state:​ The `State` to mutate
-  - action:​ - action:​ The `Action` dispatched
+  - actionTemplates: The `ActionTemplate`s to filter on
+  - reduce: A pure function which takes a `State` and an `Action` and returns a new `State`.
+  - state: The `State` to mutate
+  - action: The `Action` dispatched
 
 ## Properties
 
@@ -45,5 +45,5 @@ public init<Payload>(_ actionTemplates:​ ActionTemplate<Payload>, reduce:​ @
 A pure function which takes the a `State` and an `Action` and returns a new `State`.
 
 ``` swift
-let reduce:​ (inout State, Action) -> Void
+let reduce: (inout State, Action) -> Void
 ```

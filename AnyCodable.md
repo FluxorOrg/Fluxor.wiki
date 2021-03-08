@@ -6,7 +6,7 @@ A type-erased `Encodable` value.
 public struct AnyCodable
 ```
 
-Heavily inspired by:​ https:​//github.com/Flight-School/AnyCodable
+Heavily inspired by: https://github.com/Flight-School/AnyCodable
 
 The above can't be used as a dependency, as it triggers linker errors
 when Fluxor and FluxorTestSupport is used in a test target.
@@ -17,58 +17,58 @@ when Fluxor and FluxorTestSupport is used in a test target.
 
 ## Initializers
 
-### `init(_:​)`
+### `init(_:)`
 
 ``` swift
-public init<T>(_ value:​ T?)
+public init<T>(_ value: T?)
 ```
 
-### `init(from:​)`
+### `init(from:)`
 
 ``` swift
-public init(from decoder:​ Decoder) throws
+public init(from decoder: Decoder) throws
 ```
 
-### `init(nilLiteral:​)`
+### `init(nilLiteral:)`
 
 ``` swift
-public init(nilLiteral _:​ ())
+public init(nilLiteral _: ())
 ```
 
-### `init(booleanLiteral:​)`
+### `init(booleanLiteral:)`
 
 ``` swift
-public init(booleanLiteral value:​ Bool)
+public init(booleanLiteral value: Bool)
 ```
 
-### `init(integerLiteral:​)`
+### `init(integerLiteral:)`
 
 ``` swift
-public init(integerLiteral value:​ Int)
+public init(integerLiteral value: Int)
 ```
 
-### `init(floatLiteral:​)`
+### `init(floatLiteral:)`
 
 ``` swift
-public init(floatLiteral value:​ Double)
+public init(floatLiteral value: Double)
 ```
 
-### `init(stringLiteral:​)`
+### `init(stringLiteral:)`
 
 ``` swift
-public init(stringLiteral value:​ String)
+public init(stringLiteral value: String)
 ```
 
-### `init(arrayLiteral:​)`
+### `init(arrayLiteral:)`
 
 ``` swift
-public init(arrayLiteral elements:​ Any)
+public init(arrayLiteral elements: Any)
 ```
 
-### `init(dictionaryLiteral:​)`
+### `init(dictionaryLiteral:)`
 
 ``` swift
-public init(dictionaryLiteral elements:​ (AnyHashable, Any))
+public init(dictionaryLiteral elements: (AnyHashable, Any))
 ```
 
 ## Properties
@@ -76,31 +76,31 @@ public init(dictionaryLiteral elements:​ (AnyHashable, Any))
 ### `value`
 
 ``` swift
-let value:​ Any
+let value: Any
 ```
 
 ### `description`
 
 ``` swift
-var description:​ String
+var description: String
 ```
 
 ### `debugDescription`
 
 ``` swift
-var debugDescription:​ String
+var debugDescription: String
 ```
 
 ## Methods
 
-### `encode(to:​)`
+### `encode(to:)`
 
 ``` swift
-public func encode(to encoder:​ Encoder) throws
+public func encode(to encoder: Encoder) throws
 ```
 
-### `==(lhs:​rhs:​)`
+### `==(lhs:rhs:)`
 
 ``` swift
-public static func ==(lhs:​ AnyCodable, rhs:​ AnyCodable) -> Bool
+public static func ==(lhs: AnyCodable, rhs: AnyCodable) -> Bool
 ```

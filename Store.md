@@ -3,7 +3,7 @@
 The `Store` is a centralized container for a single-source-of-truth `State`.
 
 ``` swift
-open class Store<State, Environment>:​ ObservableObject
+open class Store<State, Environment>: ObservableObject
 ```
 
 A `Store` is configured by registering all the desired `Reducer`s and  `Effects`.
@@ -43,19 +43,19 @@ public typealias Failure = Never
 
 ## Initializers
 
-### `init(initialState:​environment:​reducers:​)`
+### `init(initialState:environment:reducers:)`
 
 Initializes the `Store` with an initial `State`, an `Environment` and eventually `Reducer`s.
 
 ``` swift
-public init(initialState:​ State, environment:​ Environment, reducers:​ [Reducer<State>] = [])
+public init(initialState: State, environment: Environment, reducers: [Reducer<State>] = [])
 ```
 
 #### Parameters
 
-  - initialState:​ - initialState:​ The initial `State` for the `Store`
-  - environment:​ - environment:​ The `Environment` to pass to `Effect`s
-  - reducers:​ - reducers:​ The `Reducer`s to register
+  - initialState: The initial `State` for the `Store`
+  - environment: The `Environment` to pass to `Effect`s
+  - reducers: The `Reducer`s to register
 
 ## Properties
 
@@ -64,7 +64,7 @@ public init(initialState:​ State, environment:​ Environment, reducers:​ [R
 The state of the `Store`. It can only be modified by the registered `Reducer`s when `Action`s are dispatched.
 
 ``` swift
-var state:​ State
+var state: State
 ```
 
 ### `environment`
@@ -72,18 +72,18 @@ var state:​ State
 The environment passed to the `Effects`. The `Environment` can contain services and other dependencies.
 
 ``` swift
-let environment:​ Environment
+let environment: Environment
 ```
 
 ## Methods
 
-### `dispatch(action:​)`
+### `dispatch(action:)`
 
 Dispatches an `Action` and creates a new `State` by running the current `State` and the `Action`
 through all registered `Reducer`s.
 
 ``` swift
-public func dispatch(action:​ Action)
+public func dispatch(action: Action)
 ```
 
 After the `State` is set, all registered `Interceptor`s are notified of the change.
@@ -91,211 +91,211 @@ Lastly the `Action` is dispatched to all registered `Effect`s.
 
 #### Parameters
 
-  - action:​ - action:​ The `Action` to dispatch
+  - action: The `Action` to dispatch
 
-### `register(reducer:​)`
+### `register(reducer:)`
 
 Registers the given `Reducer`. The `Reducer` will be run for all subsequent actions.
 
 ``` swift
-public func register(reducer:​ Reducer<State>)
+public func register(reducer: Reducer<State>)
 ```
 
 #### Parameters
 
-  - reducer:​ - reducer:​ The `Reducer` to register
+  - reducer: The `Reducer` to register
 
-### `register(reducer:​for:​)`
+### `register(reducer:for:)`
 
 Registers the given `Reducer` for a slice of the `State`. The `Reducer` will be run for all subsequent actions.
 
 ``` swift
-public func register<Substate>(reducer:​ Reducer<Substate>, for keyPath:​ WritableKeyPath<State, Substate>)
+public func register<Substate>(reducer: Reducer<Substate>, for keyPath: WritableKeyPath<State, Substate>)
 ```
 
 #### Parameters
 
-  - reducer:​ - reducer:​ The `Reducer` to register
-  - keyPath:​ - keyPath:​ The `KeyPath` for which the `Reducer` should be run
+  - reducer: The `Reducer` to register
+  - keyPath: The `KeyPath` for which the `Reducer` should be run
 
-### `unregister(reducer:​)`
+### `unregister(reducer:)`
 
 Unregisters the given `Reducer`. The `Reducer` will no longer be run when `Action`s are dispatched.
 
 ``` swift
-public func unregister<SomeState>(reducer:​ Reducer<SomeState>)
+public func unregister<SomeState>(reducer: Reducer<SomeState>)
 ```
 
 #### Parameters
 
-  - reducer:​ - reducer:​ The `Reducer` to unregister
+  - reducer: The `Reducer` to unregister
 
-### `register(effects:​)`
+### `register(effects:)`
 
 Registers the given `Effects`. The `Effects` will receive all subsequent actions.
 
 ``` swift
-public func register<E:​ Effects>(effects:​ E) where E.Environment == Environment
+public func register<E: Effects>(effects: E) where E.Environment == Environment
 ```
 
 #### Parameters
 
-  - effects:​ - effects:​ The `Effects` to register
+  - effects: The `Effects` to register
 
-### `register(effects:​)`
+### `register(effects:)`
 
 Registers the given `Effect`s. The `Effect`s will receive all subsequent actions.
 
 ``` swift
-public func register(effects:​ [Effect<Environment>])
+public func register(effects: [Effect<Environment>])
 ```
 
 #### Parameters
 
-  - effects:​ - effects:​ The array of `Effect`s to register
+  - effects: The array of `Effect`s to register
 
-### `register(effect:​)`
+### `register(effect:)`
 
 Registers the given `Effect`. The `Effect` will receive all subsequent actions.
 
 ``` swift
-public func register(effect:​ Effect<Environment>)
+public func register(effect: Effect<Environment>)
 ```
 
 Only `Effect`s registered from a type conforming to `Effects` can be unregistered.
 
 #### Parameters
 
-  - effect:​ - effect:​ The `Effect` to register
+  - effect: The `Effect` to register
 
-### `unregisterEffects(ofType:​)`
+### `unregisterEffects(ofType:)`
 
 Unregisters the given `Effects`. The `Effects` will no longer receive any actions.
 
 ``` swift
-public func unregisterEffects<E:​ Effects>(ofType effects:​ E.Type) where E.Environment == Environment
+public func unregisterEffects<E: Effects>(ofType effects: E.Type) where E.Environment == Environment
 ```
 
 #### Parameters
 
-  - effects:​ - effects:​ The `Effects` to register
+  - effects: The `Effects` to register
 
-### `register(interceptor:​)`
+### `register(interceptor:)`
 
 Registers the given `Interceptor`. The `Interceptor` will receive all subsequent `Action`s and state changes.
 
 ``` swift
-public func register<I:​ Interceptor>(interceptor:​ I) where I.State == State
+public func register<I: Interceptor>(interceptor: I) where I.State == State
 ```
 
 #### Parameters
 
-  - interceptor:​ - interceptor:​ The `Interceptor` to register
+  - interceptor: The `Interceptor` to register
 
-### `unregisterInterceptors(ofType:​)`
+### `unregisterInterceptors(ofType:)`
 
 Unregisters all registered `Interceptor`s of the given type.
 The `Interceptor`s will no longer receive any `Action`s or state changes.
 
 ``` swift
-public func unregisterInterceptors<I:​ Interceptor>(ofType interceptor:​ I.Type) where I.State == State
+public func unregisterInterceptors<I: Interceptor>(ofType interceptor: I.Type) where I.State == State
 ```
 
 #### Parameters
 
-  - interceptor:​ - interceptor:​ The type of`Interceptor` to unregister
+  - interceptor: The type of`Interceptor` to unregister
 
-### `select(_:​)`
+### `select(_:)`
 
 Creates a `Publisher` for a `Selector`.
 
 ``` swift
-open func select<Value>(_ selector:​ Selector<State, Value>) -> AnyPublisher<Value, Never>
+open func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Value, Never>
 ```
 
 #### Parameters
 
-  - selector:​ - selector:​ The `Selector` to use when getting the value in the `State`
+  - selector: The `Selector` to use when getting the value in the `State`
 
 #### Returns
 
 A `Publisher` for the `Value` in the `State`
 
-### `selectCurrent(_:​)`
+### `selectCurrent(_:)`
 
 Gets the current value in the `State` for a `Selector`.
 
 ``` swift
-open func selectCurrent<Value>(_ selector:​ Selector<State, Value>) -> Value
+open func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
 ```
 
 #### Parameters
 
-  - selector:​ - selector:​ The `Selector` to use when getting the value in the `State`
+  - selector: The `Selector` to use when getting the value in the `State`
 
 #### Returns
 
 The current `Value` in the `State`
 
-### `receive(subscription:​)`
+### `receive(subscription:)`
 
 ``` swift
-public func receive(subscription:​ Subscription)
+public func receive(subscription: Subscription)
 ```
 
-### `receive(_:​)`
+### `receive(_:)`
 
 ``` swift
-public func receive(_ input:​ Action) -> Subscribers.Demand
+public func receive(_ input: Action) -> Subscribers.Demand
 ```
 
-### `receive(completion:​)`
+### `receive(completion:)`
 
 ``` swift
-public func receive(completion:​ Subscribers.Completion<Never>)
+public func receive(completion: Subscribers.Completion<Never>)
 ```
 
-### `observe(_:​)`
+### `observe(_:)`
 
 Creates an `ObservableValue` from the given `Selector`.
 
 ``` swift
-func observe<Value>(_ selector:​ Selector<State, Value>) -> ObservableValue<Value>
+func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value>
 ```
 
 #### Parameters
 
-  - selector:​ - selector:​ The `Selector`s to use for observing
+  - selector: The `Selector`s to use for observing
 
 #### Returns
 
 An `ObservableValue` based on the given `Selector`
 
-### `binding(get:​send:​)`
+### `binding(get:send:)`
 
 Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
-func binding<Value>(get selector:​ Fluxor.Selector<State, Value>, send actionTemplate:​ ActionTemplate<Value>) -> Binding<Value>
+func binding<Value>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: ActionTemplate<Value>) -> Binding<Value>
 ```
 
 When the value is updated an `Action`, created from the `ActionTemplate`, is dispatched on the `Store`.
 
 #### Parameters
 
-  - selector:​ - selector:​ The `Selector`s to use for getting the current value
-  - actionTemplate:​ - actionTemplate:​ The `ActionTemplate` to use for dispatching an `Action` when the value changes
+  - selector: The `Selector`s to use for getting the current value
+  - actionTemplate: The `ActionTemplate` to use for dispatching an `Action` when the value changes
 
 #### Returns
 
 A `Binding` based on the given `Selector` and `ActionTemplate`
 
-### `binding(get:​enable:​disable:​)`
+### `binding(get:enable:disable:)`
 
 Creates a `Binding` from the given `Selector` and `ActionTemplate`s for enabling and disabling the value.
 
 ``` swift
-func binding(get selector:​ Fluxor.Selector<State, Bool>, enable enableActionTemplate:​ ActionTemplate<Void>, disable disableActionTemplate:​ ActionTemplate<Void>) -> Binding<Bool>
+func binding(get selector: Fluxor.Selector<State, Bool>, enable enableActionTemplate: ActionTemplate<Void>, disable disableActionTemplate: ActionTemplate<Void>) -> Binding<Bool>
 ```
 
 When the value is enabled/disabled, an `Action`, created from one of the `ActionTemplate`s,
@@ -303,29 +303,29 @@ is dispatched on the `Store`.
 
 #### Parameters
 
-  - selector:​ - selector:​ The `Selector`s to use for getting the current value
-  - enableActionTemplate:​ - enableActionTemplate:​ The `ActionTemplate` to use for dispatching an `Action` when the value should be enabled
-  - disableActionTemplate:​ - disableActionTemplate:​ The `ActionTemplate` to use for dispatching an `Action` when the value should be disabled
+  - selector: The `Selector`s to use for getting the current value
+  - enableActionTemplate: The `ActionTemplate` to use for dispatching an `Action` when the value should be enabled
+  - disableActionTemplate: The `ActionTemplate` to use for dispatching an `Action` when the value should be disabled
 
 #### Returns
 
 A `Binding` based on the given `Selector` and `ActionTemplate`s
 
-### `binding(get:​send:​)`
+### `binding(get:send:)`
 
 Creates a `Binding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
-func binding<Value>(get selector:​ Fluxor.Selector<State, Value>, send action:​ @escaping (_ value:​ Value) -> Action) -> Binding<Value>
+func binding<Value>(get selector: Fluxor.Selector<State, Value>, send action: @escaping (_ value: Value) -> Action) -> Binding<Value>
 ```
 
 When the value is updated an `Action` (returned by the closure), is dispatched on the `Store`.
 
 #### Parameters
 
-  - selector:​ - selector:​ The `Selector`s to use for getting the current value
-  - action:​ - action:​ A closure used to decide which `ActionTemplate` to use for dispatching an `Action` when the value changes
-  - value:​ - value:​ The value used to decide which `ActionTemplate` to use for the update. This can either be the current value or the one used for the update
+  - selector: The `Selector`s to use for getting the current value
+  - action: A closure used to decide which `ActionTemplate` to use for dispatching an `Action` when the value changes
+  - value: The value used to decide which `ActionTemplate` to use for the update. This can either be the current value or the one used for the update
 
 #### Returns
 

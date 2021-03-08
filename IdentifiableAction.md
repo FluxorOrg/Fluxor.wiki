@@ -3,7 +3,7 @@
 An `Action` with an identifier.
 
 ``` swift
-public protocol IdentifiableAction:​ Action
+public protocol IdentifiableAction: Action
 ```
 
 ## Inheritance
@@ -12,10 +12,10 @@ public protocol IdentifiableAction:​ Action
 
 ## Requirements
 
-## id
+### id
 
 The identifier
 
 ``` swift
-var id:​ String
+var id: String
 ```

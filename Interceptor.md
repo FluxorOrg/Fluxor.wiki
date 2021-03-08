@@ -8,24 +8,24 @@ public protocol Interceptor
 
 ## Requirements
 
-## actionDispatched(action:​oldState:​newState:​)
+### actionDispatched(action:​oldState:​newState:​)
 
 The function called when an `Action` is dispatched on a `Store`.
 
 ``` swift
-func actionDispatched(action:​ Action, oldState:​ State, newState:​ State)
+func actionDispatched(action: Action, oldState: State, newState: State)
 ```
 
-### Parameters
+#### Parameters
 
-  - action:​ - action:​ The `Action` dispatched
-  - oldState:​ - oldState:​ The `State` before the `Action` was dispatched
-  - newState:​ - newState:​ The `State` after the `Action` was dispatched
+  - action: The `Action` dispatched
+  - oldState: The `State` before the `Action` was dispatched
+  - newState: The `State` after the `Action` was dispatched
 
-## id
+### id
 
 The identifier for the `Interceptor`
 
 ``` swift
-var id:​ String
+var id: String
 ```

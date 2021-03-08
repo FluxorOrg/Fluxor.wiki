@@ -8,12 +8,12 @@ public struct EffectRunner<Environment>
 
 ## Methods
 
-### `run(_:​with:​environment:​expectedCount:​)`
+### `run(_:with:environment:expectedCount:)`
 
 Run the `Effect` with the specified `Action` and return the published `Action`s.
 
 ``` swift
-@discardableResult public static func run(_ effect:​ Effect<Environment>, with action:​ Action, environment:​ Environment, expectedCount:​ Int = 1) throws -> [Action]?
+@discardableResult public static func run(_ effect: Effect<Environment>, with action: Action, environment: Environment, expectedCount: Int = 1) throws -> [Action]?
 ```
 
 The `expectedCount` defines how many `Action`s the `Publisher` should publish before they are returned.
@@ -21,10 +21,10 @@ If the `Effect` is `.nonDispatching`, the `expectedCount` is ignored.
 
 #### Parameters
 
-  - effect:​ - effect:​ The `Effect` to run
-  - action:​ - action:​ The `Action` to send to the `Effect`
-  - environment:​ - environment:​ The `Environment` to send to the `Effect`
-  - expectedCount:​ - expectedCount:​ The count of `Action`s to wait for
+  - effect: The `Effect` to run
+  - action: The `Action` to send to the `Effect`
+  - environment: The `Environment` to send to the `Effect`
+  - expectedCount: The count of `Action`s to wait for
 
 #### Returns
 
