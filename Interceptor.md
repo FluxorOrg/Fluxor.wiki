@@ -3,10 +3,26 @@
 A type which intercepts all `Action`s and the  `State` changes happening in a `Store`.
 
 ``` swift
-public protocol Interceptor
+public protocol Interceptor 
+```
+
+## Default Implementations
+
+### `id`
+
+``` swift
+static var id: String 
 ```
 
 ## Requirements
+
+### State
+
+The type of `State` the `Interceptor` will get.
+
+``` swift
+associatedtype State
+```
 
 ### actionDispatched(action:​oldState:​newState:​)
 
@@ -27,5 +43,5 @@ func actionDispatched(action: Action, oldState: State, newState: State)
 The identifier for the `Interceptor`
 
 ``` swift
-var id: String
+static var id: String 
 ```

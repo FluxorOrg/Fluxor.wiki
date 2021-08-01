@@ -3,7 +3,7 @@
 The `Store` is a centralized container for a single-source-of-truth `State`.
 
 ``` swift
-open class Store<State, Environment>: ObservableObject
+open class Store<State, Environment>: ObservableObject 
 ```
 
 A `Store` is configured by registering all the desired `Reducer`s and  `Effects`.
@@ -48,7 +48,7 @@ public typealias Failure = Never
 Initializes the `Store` with an initial `State`, an `Environment` and eventually `Reducer`s.
 
 ``` swift
-public init(initialState: State, environment: Environment, reducers: [Reducer<State>] = [])
+public init(initialState: State, environment: Environment, reducers: [Reducer<State>] = []) 
 ```
 
 #### Parameters
@@ -64,7 +64,7 @@ public init(initialState: State, environment: Environment, reducers: [Reducer<St
 The state of the `Store`. It can only be modified by the registered `Reducer`s when `Action`s are dispatched.
 
 ``` swift
-var state: State
+@Published public private(set) var state: State
 ```
 
 ### `environment`
@@ -72,7 +72,7 @@ var state: State
 The environment passed to the `Effects`. The `Environment` can contain services and other dependencies.
 
 ``` swift
-let environment: Environment
+public let environment: Environment
 ```
 
 ## Methods
@@ -83,7 +83,7 @@ Dispatches an `Action` and creates a new `State` by running the current `State` 
 through all registered `Reducer`s.
 
 ``` swift
-public func dispatch(action: Action)
+public func dispatch(action: Action) 
 ```
 
 After the `State` is set, all registered `Interceptor`s are notified of the change.
@@ -98,7 +98,7 @@ Lastly the `Action` is dispatched to all registered `Effect`s.
 Registers the given `Reducer`. The `Reducer` will be run for all subsequent actions.
 
 ``` swift
-public func register(reducer: Reducer<State>)
+public func register(reducer: Reducer<State>) 
 ```
 
 #### Parameters
@@ -110,7 +110,7 @@ public func register(reducer: Reducer<State>)
 Registers the given `Reducer` for a slice of the `State`. The `Reducer` will be run for all subsequent actions.
 
 ``` swift
-public func register<Substate>(reducer: Reducer<Substate>, for keyPath: WritableKeyPath<State, Substate>)
+public func register<Substate>(reducer: Reducer<Substate>, for keyPath: WritableKeyPath<State, Substate>) 
 ```
 
 #### Parameters
@@ -123,7 +123,7 @@ public func register<Substate>(reducer: Reducer<Substate>, for keyPath: Writable
 Unregisters the given `Reducer`. The `Reducer` will no longer be run when `Action`s are dispatched.
 
 ``` swift
-public func unregister<SomeState>(reducer: Reducer<SomeState>)
+public func unregister<SomeState>(reducer: Reducer<SomeState>) 
 ```
 
 #### Parameters
@@ -135,7 +135,7 @@ public func unregister<SomeState>(reducer: Reducer<SomeState>)
 Registers the given `Effects`. The `Effects` will receive all subsequent actions.
 
 ``` swift
-public func register<E: Effects>(effects: E) where E.Environment == Environment
+public func register<E: Effects>(effects: E) where E.Environment == Environment 
 ```
 
 #### Parameters
@@ -147,7 +147,7 @@ public func register<E: Effects>(effects: E) where E.Environment == Environment
 Registers the given `Effect`s. The `Effect`s will receive all subsequent actions.
 
 ``` swift
-public func register(effects: [Effect<Environment>])
+public func register(effects: [Effect<Environment>]) 
 ```
 
 #### Parameters
@@ -159,7 +159,7 @@ public func register(effects: [Effect<Environment>])
 Registers the given `Effect`. The `Effect` will receive all subsequent actions.
 
 ``` swift
-public func register(effect: Effect<Environment>)
+public func register(effect: Effect<Environment>) 
 ```
 
 Only `Effect`s registered from a type conforming to `Effects` can be unregistered.
@@ -173,7 +173,7 @@ Only `Effect`s registered from a type conforming to `Effects` can be unregistere
 Unregisters the given `Effects`. The `Effects` will no longer receive any actions.
 
 ``` swift
-public func unregisterEffects<E: Effects>(ofType effects: E.Type) where E.Environment == Environment
+public func unregisterEffects<E: Effects>(ofType effects: E.Type) where E.Environment == Environment 
 ```
 
 #### Parameters
@@ -185,7 +185,7 @@ public func unregisterEffects<E: Effects>(ofType effects: E.Type) where E.Enviro
 Registers the given `Interceptor`. The `Interceptor` will receive all subsequent `Action`s and state changes.
 
 ``` swift
-public func register<I: Interceptor>(interceptor: I) where I.State == State
+public func register<I: Interceptor>(interceptor: I) where I.State == State 
 ```
 
 #### Parameters
@@ -198,7 +198,7 @@ Unregisters all registered `Interceptor`s of the given type.
 The `Interceptor`s will no longer receive any `Action`s or state changes.
 
 ``` swift
-public func unregisterInterceptors<I: Interceptor>(ofType interceptor: I.Type) where I.State == State
+public func unregisterInterceptors<I: Interceptor>(ofType interceptor: I.Type) where I.State == State 
 ```
 
 #### Parameters
@@ -210,7 +210,7 @@ public func unregisterInterceptors<I: Interceptor>(ofType interceptor: I.Type) w
 Creates a `Publisher` for a `Selector`.
 
 ``` swift
-open func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Value, Never>
+open func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Value, Never> 
 ```
 
 #### Parameters
@@ -226,7 +226,7 @@ A `Publisher` for the `Value` in the `State`
 Gets the current value in the `State` for a `Selector`.
 
 ``` swift
-open func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value
+open func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value 
 ```
 
 #### Parameters
@@ -240,19 +240,19 @@ The current `Value` in the `State`
 ### `receive(subscription:)`
 
 ``` swift
-public func receive(subscription: Subscription)
+public func receive(subscription: Subscription) 
 ```
 
 ### `receive(_:)`
 
 ``` swift
-public func receive(_ input: Action) -> Subscribers.Demand
+public func receive(_ input: Action) -> Subscribers.Demand 
 ```
 
 ### `receive(completion:)`
 
 ``` swift
-public func receive(completion: Subscribers.Completion<Never>)
+public func receive(completion: Subscribers.Completion<Never>) 
 ```
 
 ### `observe(_:)`
@@ -260,7 +260,7 @@ public func receive(completion: Subscribers.Completion<Never>)
 Creates an `ObservableValue` from the given `Selector`.
 
 ``` swift
-func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value>
+func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value> 
 ```
 
 #### Parameters
@@ -276,7 +276,8 @@ An `ObservableValue` based on the given `Selector`
 Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
-func binding<Value>(get selector: Fluxor.Selector<State, Value>, send actionTemplate: ActionTemplate<Value>) -> Binding<Value>
+func binding<Value>(get selector: Fluxor.Selector<State, Value>,
+                        send actionTemplate: ActionTemplate<Value>) -> Binding<Value> 
 ```
 
 When the value is updated an `Action`, created from the `ActionTemplate`, is dispatched on the `Store`.
@@ -295,7 +296,10 @@ A `Binding` based on the given `Selector` and `ActionTemplate`
 Creates a `Binding` from the given `Selector` and `ActionTemplate`s for enabling and disabling the value.
 
 ``` swift
-func binding(get selector: Fluxor.Selector<State, Bool>, enable enableActionTemplate: ActionTemplate<Void>, disable disableActionTemplate: ActionTemplate<Void>) -> Binding<Bool>
+func binding(get selector: Fluxor.Selector<State, Bool>,
+                 enable enableActionTemplate: ActionTemplate<Void>,
+                 disable disableActionTemplate: ActionTemplate<Void>)
+        -> Binding<Bool> 
 ```
 
 When the value is enabled/disabled, an `Action`, created from one of the `ActionTemplate`s,
@@ -316,7 +320,9 @@ A `Binding` based on the given `Selector` and `ActionTemplate`s
 Creates a `Binding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
-func binding<Value>(get selector: Fluxor.Selector<State, Value>, send action: @escaping (_ value: Value) -> Action) -> Binding<Value>
+func binding<Value>(get selector: Fluxor.Selector<State, Value>,
+                        send action: @escaping (_ value: Value) -> Action)
+        -> Binding<Value> 
 ```
 
 When the value is updated an `Action` (returned by the closure), is dispatched on the `Store`.

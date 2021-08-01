@@ -3,7 +3,7 @@
 The `EffectRunner` can be used to run `Effect`s with a specified `Action`.
 
 ``` swift
-public struct EffectRunner<Environment>
+public struct EffectRunner<Environment> 
 ```
 
 ## Methods
@@ -13,7 +13,11 @@ public struct EffectRunner<Environment>
 Run the `Effect` with the specified `Action` and return the published `Action`s.
 
 ``` swift
-@discardableResult public static func run(_ effect: Effect<Environment>, with action: Action, environment: Environment, expectedCount: Int = 1) throws -> [Action]?
+@discardableResult
+    public static func run(_ effect: Effect<Environment>,
+                           with action: Action,
+                           environment: Environment,
+                           expectedCount: Int = 1) throws -> [Action]? 
 ```
 
 The `expectedCount` defines how many `Action`s the `Publisher` should publish before they are returned.

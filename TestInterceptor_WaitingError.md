@@ -3,7 +3,7 @@
 Errors waiting for intercepted `Action`s
 
 ``` swift
-public enum WaitingError
+public enum WaitingError: Error 
 ```
 
 ## Inheritance

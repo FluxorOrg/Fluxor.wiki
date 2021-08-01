@@ -3,10 +3,26 @@
 Something which selects a `Value` from the specified `State`.
 
 ``` swift
-public protocol SelectorProtocol
+public protocol SelectorProtocol 
 ```
 
 ## Requirements
+
+### State
+
+The input for the `Selector`.
+
+``` swift
+associatedtype State
+```
+
+### Value
+
+The output of the `Selector`,
+
+``` swift
+associatedtype Value
+```
 
 ### map(\_:​)
 

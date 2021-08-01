@@ -3,7 +3,7 @@
 A side effect that happens as a response to a dispatched `Action`.
 
 ``` swift
-public enum Effect<Environment>
+public enum Effect<Environment> 
 ```
 
 An `Effect` can:

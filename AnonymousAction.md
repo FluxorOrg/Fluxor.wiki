@@ -3,7 +3,7 @@
 An `Action` created from an `ActionTemplate`.
 
 ``` swift
-public struct AnonymousAction<Payload>: IdentifiableAction
+public struct AnonymousAction<Payload>: IdentifiableAction 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct AnonymousAction<Payload>: IdentifiableAction
 The identifier for the `AnonymousAction`
 
 ``` swift
-let id: String
+public let id: String
 ```
 
 ### `payload`
@@ -25,7 +25,7 @@ let id: String
 The `Payload` for the `AnonymousAction`
 
 ``` swift
-let payload: Payload
+public let payload: Payload
 ```
 
 ## Methods
@@ -35,7 +35,7 @@ let payload: Payload
 Check if the `AnonymousAction` was created from a given `ActionTemplate`.
 
 ``` swift
-public func wasCreated(from actionTemplate: ActionTemplate<Payload>) -> Bool
+public func wasCreated(from actionTemplate: ActionTemplate<Payload>) -> Bool 
 ```
 
 #### Parameters
@@ -45,5 +45,5 @@ public func wasCreated(from actionTemplate: ActionTemplate<Payload>) -> Bool
 ### `encode(to:)`
 
 ``` swift
-public func encode(to encoder: Encoder) throws
+public func encode(to encoder: Encoder) throws 
 ```

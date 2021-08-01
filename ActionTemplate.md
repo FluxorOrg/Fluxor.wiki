@@ -3,7 +3,7 @@
 A template for creating `Action`s.
 
 ``` swift
-public struct ActionTemplate<Payload>
+public struct ActionTemplate<Payload> 
 ```
 
 The template can have a `Payload`type which is used when creating an actual `Action` from the template.
@@ -15,7 +15,7 @@ The template can have a `Payload`type which is used when creating an actual `Act
 Initializes an `ActionTemplate` with the given `payloadType`.
 
 ``` swift
-public init(id: String, payloadType: Payload.Type)
+public init(id: String, payloadType: Payload.Type) 
 ```
 
 #### Parameters
@@ -30,7 +30,7 @@ public init(id: String, payloadType: Payload.Type)
 Creates an `AnonymousAction` with the `ActionTemplate`s `id` and the given `payload`.
 
 ``` swift
-public func createAction(payload: Payload) -> AnonymousAction<Payload>
+public func createAction(payload: Payload) -> AnonymousAction<Payload> 
 ```
 
 #### Parameters
@@ -42,7 +42,7 @@ public func createAction(payload: Payload) -> AnonymousAction<Payload>
 Creates an `AnonymousAction` with the `ActionTemplate`s `id` and the given `payload`.
 
 ``` swift
-public func callAsFunction(payload: Payload) -> AnonymousAction<Payload>
+public func callAsFunction(payload: Payload) -> AnonymousAction<Payload> 
 ```
 
 #### Parameters

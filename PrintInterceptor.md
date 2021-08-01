@@ -3,7 +3,7 @@
 A `Interceptor` to use when debugging. Every `Action`s and `State` change are printed to the console.
 
 ``` swift
-public class PrintInterceptor<State: Encodable>: Interceptor
+public class PrintInterceptor<State: Encodable>: Interceptor 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public class PrintInterceptor<State: Encodable>: Interceptor
 Initializes the `PrintInterceptor`.
 
 ``` swift
-public convenience init()
+public convenience init() 
 ```
 
 ## Methods
@@ -27,7 +27,7 @@ public convenience init()
 The function called when an `Action` is dispatched on a `Store`.
 
 ``` swift
-public func actionDispatched(action: Action, oldState: State, newState: State)
+public func actionDispatched(action: Action, oldState: State, newState: State) 
 ```
 
 #### Parameters
