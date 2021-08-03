@@ -273,6 +273,10 @@ An `ObservableValue` based on the given `Selector`
 
 ### `binding(get:send:)`
 
+<dl>
+<dt><code>canImport(SwiftUI)</code></dt>
+<dd>
+
 Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
@@ -291,7 +295,14 @@ When the value is updated an `Action`, created from the `ActionTemplate`, is dis
 
 A `Binding` based on the given `Selector` and `ActionTemplate`
 
+</dd>
+</dl>
+
 ### `binding(get:enable:disable:)`
+
+<dl>
+<dt><code>canImport(SwiftUI)</code></dt>
+<dd>
 
 Creates a `Binding` from the given `Selector` and `ActionTemplate`s for enabling and disabling the value.
 
@@ -315,7 +326,14 @@ is dispatched on the `Store`.
 
 A `Binding` based on the given `Selector` and `ActionTemplate`s
 
+</dd>
+</dl>
+
 ### `binding(get:send:)`
+
+<dl>
+<dt><code>canImport(SwiftUI)</code></dt>
+<dd>
 
 Creates a `Binding` from the given `Selector` and `ActionTemplate`.
 
@@ -336,3 +354,6 @@ When the value is updated an `Action` (returned by the closure), is dispatched o
 #### Returns
 
 A `Binding` based on the given `Selector` and `ActionTemplate`
+
+</dd>
+</dl>

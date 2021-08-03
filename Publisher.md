@@ -7,7 +7,7 @@
 Only lets `Action`s of a certain type get through the stream.
 
 ``` swift
-public func ofType<T>(_ typeToMatch: T.Type) -> AnyPublisher<T, Self.Failure> 
+func ofType<T>(_ typeToMatch: T.Type) -> AnyPublisher<T, Self.Failure> 
 ```
 
 ``` 
@@ -27,7 +27,7 @@ actions
 Only lets `AnonymousAction`s with a certain identifier get through the stream.
 
 ``` swift
-public func withIdentifier(_ identifierToMatch: String) -> AnyPublisher<Action, Self.Failure> 
+func withIdentifier(_ identifierToMatch: String) -> AnyPublisher<Action, Self.Failure> 
 ```
 
 ``` 
@@ -47,7 +47,7 @@ actions
 Only lets `Action`s created from the given `ActionTemplate`s get through the stream.
 
 ``` swift
-public func wasCreated<Payload>(from actionTemplate: ActionTemplate<Payload>)
+func wasCreated<Payload>(from actionTemplate: ActionTemplate<Payload>)
         -> AnyPublisher<AnonymousAction<Payload>, Self.Failure> 
 ```
 

@@ -18,7 +18,7 @@ public class MockStore<State, Environment>: Store<State, Environment>
 Initializes the `MockStore` with an initial `State`.
 
 ``` swift
-public override init(initialState: State, environment: Environment, reducers: [Reducer<State>] = []) 
+override public init(initialState: State, environment: Environment, reducers: [Reducer<State>] = []) 
 ```
 
 #### Parameters
@@ -56,7 +56,7 @@ public func setState(newState: State)
 Overrides the `Selector` with a 'default' value.
 
 ``` swift
-public func overrideSelector<Value>(_ selector: Selector<State, Value>, value: Value) 
+public func overrideSelector<Value>(_ selector: Fluxor.Selector<State, Value>, value: Value) 
 ```
 
 When a `Selector` is overriden it will always give the same value when used to select from this `MockStore`.
@@ -77,11 +77,11 @@ public func resetOverriddenSelectors()
 ### `select(_:)`
 
 ``` swift
-public override func select<Value>(_ selector: Selector<State, Value>) -> AnyPublisher<Value, Never> 
+override public func select<Value>(_ selector: Fluxor.Selector<State, Value>) -> AnyPublisher<Value, Never> 
 ```
 
 ### `selectCurrent(_:)`
 
 ``` swift
-public override func selectCurrent<Value>(_ selector: Selector<State, Value>) -> Value 
+override public func selectCurrent<Value>(_ selector: Fluxor.Selector<State, Value>) -> Value 
 ```
