@@ -2,26 +2,6 @@
 
 ## Methods
 
-### `ofType(_:)`
-
-Only lets `Action`s of a certain type get through the stream.
-
-``` swift
-func ofType<T>(_ typeToMatch: T.Type) -> AnyPublisher<T, Self.Failure> 
-```
-
-``` 
-actions
-    .ofType(FetchTodosAction.self)
-    .sink(receiveValue: { action in
-        print("This is a FetchTodosAction: \(action)")
-    })
-```
-
-#### Parameters
-
-  - typeToMatch: A type of `Action` to match
-
 ### `withIdentifier(_:)`
 
 Only lets `AnonymousAction`s with a certain identifier get through the stream.
@@ -41,6 +21,26 @@ actions
 #### Parameters
 
   - identifierToMatch: A identifier to match
+
+### `ofType(_:)`
+
+Only lets `Action`s of a certain type get through the stream.
+
+``` swift
+func ofType<T>(_ typeToMatch: T.Type) -> AnyPublisher<T, Self.Failure> 
+```
+
+``` 
+actions
+    .ofType(FetchTodosAction.self)
+    .sink(receiveValue: { action in
+        print("This is a FetchTodosAction: \(action)")
+    })
+```
+
+#### Parameters
+
+  - typeToMatch: A type of `Action` to match
 
 ### `wasCreated(from:)`
 

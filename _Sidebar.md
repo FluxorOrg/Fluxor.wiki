@@ -18,6 +18,7 @@
   - [Selector4](./Selector4)
   - [Selector5](./Selector5)
   - [Store](./Store)
+  - [StoreValue](./StoreValue)
   - [TestInterceptor](./TestInterceptor)
   - [TestInterceptor.WaitingError](./TestInterceptor.WaitingError)
 
@@ -32,6 +33,13 @@
   - [IdentifiableAction](./IdentifiableAction)
   - [Interceptor](./Interceptor)
   - [SelectorProtocol](./SelectorProtocol)
+
+</details>
+
+<details>
+<summary>Global Functions</summary>
+
+  - [XCTAssertEqual(\_:\_:\_:file:line:)](./XCTAssertEqual\(______file_line_\))
 
 </details>
 

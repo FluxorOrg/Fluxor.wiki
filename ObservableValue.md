@@ -1,11 +1,15 @@
 # ObservableValue
 
-An `ObservableValue` can be wrapped in an `ObservedObject`property wrapper.
+An `ObservableValue` can be wrapped in an `ObservedObject` property wrapper.
 With the given `Selector` it selects a slice of the `State` for SwiftUI to automatically observe.
 
 ``` swift
+@available(*, deprecated,
+           message: "ObservableValue will be removed in future version. Use the @StoreValue property wrapper instead.")
 public class ObservableValue<Value>: ObservableObject 
 ```
+
+> ***NOTE:*** This extension is deprecated. Use the `StoreValue` property wrapper instead.
 
 ## Inheritance
 
@@ -24,7 +28,7 @@ public init<State, Environment>(store: Store<State, Environment>, selector: Sele
 #### Parameters
 
   - store: The `Store` to select from
-  - selector: The `Selector`s to use for selecting
+  - selector: The `Selector` to use for selecting
 
 ## Properties
 

@@ -17,7 +17,7 @@
   - [Store](./Store):
     The `Store` is a centralized container for a single-source-of-truth `State`.
   - [ObservableValue](./ObservableValue):
-    An `ObservableValue` can be wrapped in an `ObservedObject`property wrapper.
+    An `ObservableValue` can be wrapped in an `ObservedObject` property wrapper.
     With the given `Selector` it selects a slice of the `State` for SwiftUI to automatically observe.
   - [MockStore](./MockStore):
     A `MockStore` is intended to be used in unit tests where you want to observe
@@ -38,6 +38,8 @@
     A type which takes a `State` and `Action` returns a new `State`.
   - [ReduceOn](./ReduceOn):
     A part of a `Reducer` which only gets triggered on certain `Action`s or `ActionTemplate`s.
+  - [StoreValue](./StoreValue):
+    A property wrapper for observing a value in the `Store`.
   - [EffectRunner](./EffectRunner):
     The `EffectRunner` can be used to run `Effect`s with a specified `Action`.
 
@@ -55,6 +57,10 @@
     A type which intercepts all `Action`s and the  `State` changes happening in a `Store`.
   - [SelectorProtocol](./SelectorProtocol):
     Something which selects a `Value` from the specified `State`.
+
+# Global Functions
+
+  - [XCTAssertEqual(\_:​\_:​\_:​file:​line:​)](./XCTAssertEqual\(______file_line_\))
 
 # Extensions
 

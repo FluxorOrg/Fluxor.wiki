@@ -37,6 +37,14 @@ All the `Action`s and state changes that has happened.
 public var stateChanges: [(action: Action, oldState: State, newState: State)] 
 ```
 
+### `dispatchedActions`
+
+All the `Action`s that has been dispatched.
+
+``` swift
+public var dispatchedActions: [Action] 
+```
+
 ## Methods
 
 ### `setState(newState:)`

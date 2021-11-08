@@ -29,48 +29,6 @@ public init<T>(_ value: T?)
 public init(from decoder: Decoder) throws 
 ```
 
-### `init(nilLiteral:)`
-
-``` swift
-public init(nilLiteral _: ()) 
-```
-
-### `init(booleanLiteral:)`
-
-``` swift
-public init(booleanLiteral value: Bool) 
-```
-
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init(stringLiteral:)`
-
-``` swift
-public init(stringLiteral value: String) 
-```
-
-### `init(arrayLiteral:)`
-
-``` swift
-public init(arrayLiteral elements: Any...) 
-```
-
-### `init(dictionaryLiteral:)`
-
-``` swift
-public init(dictionaryLiteral elements: (AnyHashable, Any)...) 
-```
-
 ## Properties
 
 ### `value`

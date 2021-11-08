@@ -23,6 +23,24 @@ public init(id: String, payloadType: Payload.Type)
   - id: The identifier for the `ActionTemplate`
   - payloadType: The type of the `Payload`
 
+## Properties
+
+### `id`
+
+The identifier for the `ActionTemplate`
+
+``` swift
+public let id: String
+```
+
+### `payloadType`
+
+The type of the `Payload`
+
+``` swift
+public let payloadType: Payload.Type
+```
+
 ## Methods
 
 ### `createAction(payload:)`

@@ -252,24 +252,8 @@ public func receive(_ input: Action) -> Subscribers.Demand
 ### `receive(completion:)`
 
 ``` swift
-public func receive(completion: Subscribers.Completion<Never>) 
+public func receive(completion _: Subscribers.Completion<Never>) 
 ```
-
-### `observe(_:)`
-
-Creates an `ObservableValue` from the given `Selector`.
-
-``` swift
-func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value> 
-```
-
-#### Parameters
-
-  - selector: The `Selector`s to use for observing
-
-#### Returns
-
-An `ObservableValue` based on the given `Selector`
 
 ### `binding(get:send:)`
 
@@ -277,14 +261,14 @@ An `ObservableValue` based on the given `Selector`
 <dt><code>canImport(SwiftUI)</code></dt>
 <dd>
 
-Creates a `ValueBinding` from the given `Selector` and `ActionTemplate`.
+Creates a `Binding` from the given `Selector` and `ActionTemplate`.
 
 ``` swift
-func binding<Value>(get selector: Fluxor.Selector<State, Value>,
+func binding<Value>(get selector: Selector<State, Value>,
                         send actionTemplate: ActionTemplate<Value>) -> Binding<Value> 
 ```
 
-When the value is updated an `Action`, created from the `ActionTemplate`, is dispatched on the `Store`.
+When the `wrappedValue` is updated an `Action`, created from the `ActionTemplate`, is dispatched on the `Store`.
 
 #### Parameters
 
@@ -307,13 +291,13 @@ A `Binding` based on the given `Selector` and `ActionTemplate`
 Creates a `Binding` from the given `Selector` and `ActionTemplate`s for enabling and disabling the value.
 
 ``` swift
-func binding(get selector: Fluxor.Selector<State, Bool>,
+func binding(get selector: Selector<State, Bool>,
                  enable enableActionTemplate: ActionTemplate<Void>,
                  disable disableActionTemplate: ActionTemplate<Void>)
         -> Binding<Bool> 
 ```
 
-When the value is enabled/disabled, an `Action`, created from one of the `ActionTemplate`s,
+When the `wrappedValue` is enabled/disabled, an `Action`, created from one of the `ActionTemplate`s,
 is dispatched on the `Store`.
 
 #### Parameters
@@ -335,25 +319,45 @@ A `Binding` based on the given `Selector` and `ActionTemplate`s
 <dt><code>canImport(SwiftUI)</code></dt>
 <dd>
 
-Creates a `Binding` from the given `Selector` and `ActionTemplate`.
+Creates a `Binding` from the given `Selector` and closure.
 
 ``` swift
-func binding<Value>(get selector: Fluxor.Selector<State, Value>,
+func binding<Value>(get selector: Selector<State, Value>,
                         send action: @escaping (_ value: Value) -> Action)
         -> Binding<Value> 
 ```
 
-When the value is updated an `Action` (returned by the closure), is dispatched on the `Store`.
+When the `wrappedValue` is updated an `Action` (returned by the closure), is dispatched on the `Store`.
 
 #### Parameters
 
   - selector: The `Selector`s to use for getting the current value
-  - action: A closure used to decide which `ActionTemplate` to use for dispatching an `Action` when the value changes
-  - value: The value used to decide which `ActionTemplate` to use for the update. This can either be the current value or the one used for the update
+  - action: A closure which returns an `Action` to be dispatched when the value changes
+  - value: The value used to decide which `Action` to be dispatched.
 
 #### Returns
 
-A `Binding` based on the given `Selector` and `ActionTemplate`
+A `Binding` based on the given `Selector` and closure
 
 </dd>
 </dl>
+
+### `observe(_:)`
+
+Creates an `ObservableValue` from the given `Selector`.
+
+``` swift
+@available(*, deprecated,
+               message: "observe will be removed in future version. Use the @StoreValue property wrapper instead.")
+    func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value> 
+```
+
+> ***NOTE:*** This method is deprecated. Use the `StoreValue` property wrapper instead.
+
+#### Parameters
+
+  - selector: The `Selector`s to use for observing
+
+#### Returns
+
+An `ObservableValue` based on the given `Selector`
