@@ -26,6 +26,19 @@ public init(_ selector1: S1, _ projector: @escaping (S1.Value) -> Value)
   - selector1: The first `Selector`
   - projector: The closure to pass the value from the `Selector` to
 
+### `init(_:keyPath:)`
+
+Creates a `Selector` from a `Selector` and a `projector` function.
+
+``` swift
+public convenience init(_ selector1: S1, keyPath: KeyPath<S1.Value, Value>) 
+```
+
+#### Parameters
+
+  - selector1: The first `Selector`
+  - projector: The closure to pass the value from the `Selector` to
+
 ## Properties
 
 ### `projector`

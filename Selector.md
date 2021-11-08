@@ -75,6 +75,26 @@ static func with<S1>(_ selector1: S1,
 
 A `Selector` from the given `Selector` and the `projector` function
 
+### `with(_:keyPath:)`
+
+Creates a `Selector` from a `Selector` and a `KeyPath`.
+
+``` swift
+static func with<S1>(_ selector1: S1,
+                         keyPath: KeyPath<S1.Value, Value>)
+        -> Selector1<State, S1, Value> 
+```
+
+#### Parameters
+
+  - selector1: The first `Selector`
+  - keyPath: The `keyPath` to create the `Selector` from
+  - keyPath: The `KeyPath` to subscript in the value from the `Selector`
+
+#### Returns
+
+A `Selector` from the given `Selector` and the `KeyPath`
+
 ### `with(_:_:projector:)`
 
 Creates a `Selector` from two `Selector`s and a `projector` function.
