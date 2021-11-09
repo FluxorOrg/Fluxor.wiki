@@ -142,24 +142,25 @@ public func register<E: Effects>(effects: E) where E.Environment == Environment
 
   - effects: The `Effects` to register
 
-### `register(effects:)`
+### `register(effects:id:)`
 
 Registers the given `Effect`s. The `Effect`s will receive all subsequent actions.
 
 ``` swift
-public func register(effects: [Effect<Environment>]) 
+public func register(effects: [Effect<Environment>], id: String = "*") 
 ```
 
 #### Parameters
 
   - effects: The array of `Effect`s to register
+  - id: The identifier for the `Effect`s. Only used to enable unregistering the `Effect`s later
 
-### `register(effect:)`
+### `register(effect:id:)`
 
 Registers the given `Effect`. The `Effect` will receive all subsequent actions.
 
 ``` swift
-public func register(effect: Effect<Environment>) 
+public func register(effect: Effect<Environment>, id: String = "*") 
 ```
 
 Only `Effect`s registered from a type conforming to `Effects` can be unregistered.
@@ -167,6 +168,7 @@ Only `Effect`s registered from a type conforming to `Effects` can be unregistere
 #### Parameters
 
   - effect: The `Effect` to register
+  - id: The identifier for the `Effect`. Only used to enable unregistering the `Effect` later
 
 ### `unregisterEffects(ofType:)`
 
@@ -179,6 +181,18 @@ public func unregisterEffects<E: Effects>(ofType effects: E.Type) where E.Enviro
 #### Parameters
 
   - effects: The `Effects` to register
+
+### `unregisterEffects(withId:)`
+
+Unregisters the `Effect`s registered with the id, so they will no longer receive any actions.
+
+``` swift
+public func unregisterEffects(withId id: String) 
+```
+
+#### Parameters
+
+  - id: The identifier used to register the `Effect`s
 
 ### `register(interceptor:)`
 

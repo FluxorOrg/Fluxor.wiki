@@ -37,13 +37,6 @@
 </details>
 
 <details>
-<summary>Global Functions</summary>
-
-  - [XCTAssertEqual(\_:\_:\_:file:line:)](./XCTAssertEqual\(______file_line_\))
-
-</details>
-
-<details>
 <summary>Extensions</summary>
 
   - [Publisher](./Publisher)

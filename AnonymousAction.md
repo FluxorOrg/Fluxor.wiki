@@ -8,7 +8,7 @@ public struct AnonymousAction<Payload>: IdentifiableAction
 
 ## Inheritance
 
-[`EncodableAction`](./EncodableAction), [`IdentifiableAction`](./IdentifiableAction)
+[`EncodableAction`](./EncodableAction), `Equatable`, [`IdentifiableAction`](./IdentifiableAction)
 
 ## Properties
 
@@ -46,4 +46,12 @@ public func wasCreated(from actionTemplate: ActionTemplate<Payload>) -> Bool
 
 ``` swift
 public func encode(to encoder: Encoder) throws 
+```
+
+## Operators
+
+### `==`
+
+``` swift
+public static func == (lhs: Self, rhs: Self) -> Bool 
 ```

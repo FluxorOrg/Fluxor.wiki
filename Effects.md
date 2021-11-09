@@ -35,12 +35,13 @@ associatedtype Environment
 
 ### enabledEffects
 
-The `Effect`s to register on the `Store`. The default implementation takes all the `Effect`s in the type.
-It is possible to implement the property manually to only enable a set of `Effect`s to enable.
+The `Effect`s to register on the `Store`. The default implementation takes all the `Effect`s in the type,
 
 ``` swift
 var enabledEffects: [Effect<Environment>] 
 ```
+
+It is possible to implement the property manually to only enable a subset of `Effect`s to enable.
 
 ### id
 

@@ -58,10 +58,6 @@
   - [SelectorProtocol](./SelectorProtocol):
     Something which selects a `Value` from the specified `State`.
 
-# Global Functions
-
-  - [XCTAssertEqual(\_:​\_:​\_:​file:​line:​)](./XCTAssertEqual\(______file_line_\))
-
 # Extensions
 
   - [Publisher](./Publisher)
