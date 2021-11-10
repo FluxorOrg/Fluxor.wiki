@@ -16,9 +16,6 @@
     A `Selector` created from five `Selector`s and a `projector` function.
   - [Store](./Store):
     The `Store` is a centralized container for a single-source-of-truth `State`.
-  - [ObservableValue](./ObservableValue):
-    An `ObservableValue` can be wrapped in an `ObservedObject` property wrapper.
-    With the given `Selector` it selects a slice of the `State` for SwiftUI to automatically observe.
   - [MockStore](./MockStore):
     A `MockStore` is intended to be used in unit tests where you want to observe
     which `Action`s are dispatched and manipulate the `State` and `Selector`s.

@@ -355,23 +355,3 @@ A `Binding` based on the given `Selector` and closure
 
 </dd>
 </dl>
-
-### `observe(_:)`
-
-Creates an `ObservableValue` from the given `Selector`.
-
-``` swift
-@available(*, deprecated,
-               message: "observe will be removed in future version. Use the @StoreValue property wrapper instead.")
-    func observe<Value>(_ selector: Selector<State, Value>) -> ObservableValue<Value> 
-```
-
-> ***NOTE:*** This method is deprecated. Use the `StoreValue` property wrapper instead.
-
-#### Parameters
-
-  - selector: The `Selector`s to use for observing
-
-#### Returns
-
-An `ObservableValue` based on the given `Selector`

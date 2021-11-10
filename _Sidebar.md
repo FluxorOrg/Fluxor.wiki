@@ -7,7 +7,6 @@
   - [Effect](./Effect)
   - [EffectRunner](./EffectRunner)
   - [MockStore](./MockStore)
-  - [ObservableValue](./ObservableValue)
   - [PrintInterceptor](./PrintInterceptor)
   - [ReduceOn](./ReduceOn)
   - [Reducer](./Reducer)
