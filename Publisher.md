@@ -22,26 +22,6 @@ actions
 
   - identifierToMatch: A identifier to match
 
-### `ofType(_:)`
-
-Only lets `Action`s of a certain type get through the stream.
-
-``` swift
-func ofType<T>(_ typeToMatch: T.Type) -> AnyPublisher<T, Self.Failure> 
-```
-
-``` 
-actions
-    .ofType(FetchTodosAction.self)
-    .sink(receiveValue: { action in
-        print("This is a FetchTodosAction: \(action)")
-    })
-```
-
-#### Parameters
-
-  - typeToMatch: A type of `Action` to match
-
 ### `wasCreated(from:)`
 
 Only lets `Action`s created from the given `ActionTemplate`s get through the stream.
@@ -62,3 +42,23 @@ actions
 #### Parameters
 
   - actionTemplate: An `ActionTemplate` to check
+
+### `ofType(_:)`
+
+Only lets `Action`s of a certain type get through the stream.
+
+``` swift
+func ofType<T>(_ typeToMatch: T.Type) -> AnyPublisher<T, Self.Failure> 
+```
+
+``` 
+actions
+    .ofType(FetchTodosAction.self)
+    .sink(receiveValue: { action in
+        print("This is a FetchTodosAction: \(action)")
+    })
+```
+
+#### Parameters
+
+  - typeToMatch: A type of `Action` to match
