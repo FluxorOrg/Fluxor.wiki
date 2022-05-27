@@ -2,26 +2,6 @@
 
 ## Methods
 
-### `withIdentifier(_:)`
-
-Only lets `AnonymousAction`s with a certain identifier get through the stream.
-
-``` swift
-func withIdentifier(_ identifierToMatch: String) -> AnyPublisher<Action, Self.Failure> 
-```
-
-``` 
-actions
-    .withIdentifier("FetchTodosAction")
-    .sink(receiveValue: { action in
-        print("This is an AnonymousAction with the id 'FetchTodosAction': \(action)")
-    })
-```
-
-#### Parameters
-
-  - identifierToMatch: A identifier to match
-
 ### `wasCreated(from:)`
 
 Only lets `Action`s created from the given `ActionTemplate`s get through the stream.
@@ -42,6 +22,26 @@ actions
 #### Parameters
 
   - actionTemplate: An `ActionTemplate` to check
+
+### `withIdentifier(_:)`
+
+Only lets `AnonymousAction`s with a certain identifier get through the stream.
+
+``` swift
+func withIdentifier(_ identifierToMatch: String) -> AnyPublisher<Action, Self.Failure> 
+```
+
+``` 
+actions
+    .withIdentifier("FetchTodosAction")
+    .sink(receiveValue: { action in
+        print("This is an AnonymousAction with the id 'FetchTodosAction': \(action)")
+    })
+```
+
+#### Parameters
+
+  - identifierToMatch: A identifier to match
 
 ### `ofType(_:)`
 
