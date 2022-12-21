@@ -2,27 +2,6 @@
 
 ## Methods
 
-### `wasCreated(from:)`
-
-Only lets `Action`s created from the given `ActionTemplate`s get through the stream.
-
-``` swift
-func wasCreated<Payload>(from actionTemplate: ActionTemplate<Payload>)
-        -> AnyPublisher<AnonymousAction<Payload>, Self.Failure> 
-```
-
-``` 
-actions
-    .wasCreated(from: fetchTodosActionTemplate)
-    .sink(receiveValue: { action in
-        print("This is a FetchTodosAction: \(action)")
-    })
-```
-
-#### Parameters
-
-  - actionTemplate: An `ActionTemplate` to check
-
 ### `withIdentifier(_:)`
 
 Only lets `AnonymousAction`s with a certain identifier get through the stream.
@@ -62,3 +41,24 @@ actions
 #### Parameters
 
   - typeToMatch: A type of `Action` to match
+
+### `wasCreated(from:)`
+
+Only lets `Action`s created from the given `ActionTemplate`s get through the stream.
+
+``` swift
+func wasCreated<Payload>(from actionTemplate: ActionTemplate<Payload>)
+        -> AnyPublisher<AnonymousAction<Payload>, Self.Failure> 
+```
+
+``` 
+actions
+    .wasCreated(from: fetchTodosActionTemplate)
+    .sink(receiveValue: { action in
+        print("This is a FetchTodosAction: \(action)")
+    })
+```
+
+#### Parameters
+
+  - actionTemplate: An `ActionTemplate` to check
